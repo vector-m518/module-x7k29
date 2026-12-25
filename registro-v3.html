@@ -142,6 +142,11 @@ button:active{transform:scale(.97);filter:brightness(1.08)}.choices button,.pres
 .viewer::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 50% 8%,rgba(255,240,225,.09),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .msub{display:block;font-size:12px;color:var(--dim);margin-top:1px}
+.stage{position:absolute;inset:0}.stage canvas,.ra-cv{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.v-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);font-size:13px;pointer-events:none}
+.v-load i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--accent-hi);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.cred{font-size:13px;color:#cfcac2;line-height:1.5;margin:8px 0}.cred b{color:#f0ece5;font-weight:600}.refs details>a{color:var(--accent-hi);text-decoration:none;font-size:13px;font-weight:550}
+.v-load[hidden]{display:none}
 </style><main><header><div class="hd"><h1><span class="eb">Registro de</span><span class="wm">Fuerza</span></h1><span id="profileNames">Persona 1 · Persona 2</span><small>Entrenamiento, historial y progresión</small></div><div class="hbtns"><button type="button" id="recBtn" class="pr" onclick="show('Récords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Récords</button><button type="button" class="anat-btn" onclick="openAnat()" aria-label="Explorar anatomía de los ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M6 8.2c2 .9 4 1.3 6 1.3s4-.4 6-1.3M12 9.6v5.2M12 14.8l-3 6.4M12 14.8l3 6.4M8.6 12.2 6 8.2M15.4 12.2 18 8.2"/></svg><span>Anatomía</span></button></div></header><nav id="nav"></nav><div id="status" role="status"></div><div id="app"><section><h2>Abre la aplicación en Safari</h2><p>Si no aparecen los controles, este visor no está ejecutando el contenido interactivo. Abre la dirección web en Safari o Chrome.</p></section></div></main><script>
 'use strict';
 if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){i=Math.trunc(i);return this[i<0?this.length+i:i]},configurable:true,writable:true});
@@ -422,7 +427,7 @@ let p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,A3VS));gl.attachS
 A3.loc={};['aP','aN','aL'].forEach(a=>A3.loc[a]=gl.getAttribLocation(p,a));['uM','uVP','uN','uC','uEye','uE','uF','uG','uMode','uA','uRefl'].forEach(u=>A3.loc[u]=gl.getUniformLocation(p,u));
 A3.geo={sph:a3Upload(a3Sphere()),spi:a3Upload(a3Spindle()),cyl:a3Upload(a3Cyl()),box:a3Upload(a3Box())};return true}
 /* cuerpo */
-function a3Body(sex){let f=sex==='f';return {f,H:f?.94:1,shW:f?.165:.195,hipW:f?.098:.088,bulk:f?.84:1,torso:f?.47:.5,upper:f?.285:.30,fore:f?.255:.27,thigh:f?.43:.45,shin:f?.41:.43,neck:f?.09:.10,waist:f?.105:.125,chest:f?.135:.16}}
+function a3Body(sex){if(sex==='m'&&A3.dims)return A3.dims;let f=sex==='f';return {f,H:f?.94:1,shW:f?.165:.195,hipW:f?.098:.088,bulk:f?.84:1,torso:f?.47:.5,upper:f?.285:.30,fore:f?.255:.27,thigh:f?.43:.45,shin:f?.41:.43,neck:f?.09:.10,waist:f?.105:.125,chest:f?.135:.16}}
 const A3MUS=[
 /* seg, id, t, [x,z], [rx,hy,rz], forma, inclinación */
 ['torso','pec',.74,[.072,.098],[.078,.062,.03],'sph',-28],['torso','pec',.87,[.062,.088],[.058,.034,.024],'spi',-76],['torso','abs',.30,[.034,.104],[.032,.15,.022],'spi',0,3],['torso','neck',1.08,[.03,.045],[.016,.065,.017],'spi',-24],['torso','infra',.8,[.088,-.088],[.042,.045,.02],'sph',0],['torso','abs',.27,[.098,.075],[.03,.13,.035],'spi',-12],
@@ -517,6 +522,7 @@ const jm=d.j||{},jx=Math.max(1,...Object.values(jm)),JW=[];
 const jp={hip:[TR(LL.hip),TR(LR.hip)],knee:[TR(LL.knee),TR(LR.knee)],ankle:[TR(LL.ankle),TR(LR.ankle)],shoulder:[TR(AL.S),TR(AR.S)],elbow:[TR(AL.E),TR(AR.E)],wrist:[TR(AL.W),TR(AR.W)],
  spine:[TR(on(tb,0,.06,-.075)),TR(on(tb,0,.2,-.085)),TR(on(tb,0,.34,-.085))],scap:[TR(on(tb,.085,TL*.8,-.1)),TR(on(tb,-.085,TL*.8,-.1))]};
 for(let k in jp){let v=jm[k]||0;jp[k].forEach(q=>JW.push({o:q,v:v/jx,id:k}))}
+const propStart=O.length;
 /* implementos */
 const steel=col.steel,plate=col.plate,ex2={gl:1};
 const plates=(c,axis)=>{[1,-1].forEach(s=>{let pc=P(c,S(axis,s*.62));between('cyl',P(pc,S(axis,-.03)),P(pc,S(axis,.03)),.225,plate,{gl:.4});between('cyl',P(pc,S(axis,.03)),P(pc,S(axis,.07)),.2,plate,{gl:.4})})};
@@ -537,7 +543,8 @@ if(mode==='seat'){add('box',[0,.42,-.02],[0,1,0],[0,0,1],[.18,.035,.2],col.pad,{
  let fz=TR(LL.ankle)[2]+.06;add('box',[0,.12,fz],[0,1,0],[0,0,1],[.25,.12,.03],col.frame,{gl:.4});let cz=TR(SL)[2]+reach+.3;add('box',[0,.75,cz],[0,1,0],[0,0,1],[.12,.75,.06],col.frame,{gl:.4});
  (uni?[hw[1]]:hw).forEach(h=>{between('cyl',P(h,[0,-.05,0]),P(h,[0,.05,0]),.016,steel,ex2);between('cyl',h,[h[0]*.4,1.05,cz-.06],.006,steel,ex2)})}
 let tgtY=mode==='hang'?1.45*H:mode==='bench'?.62:mode==='seat'?.78:mode==='rowdb'?.72:.92*H;
-return {O,JW,tgtY,mode}}
+const J={pel:TR(pel),pu:TV(pu),pz:TV(pz),td:TV(td),tz:TV(tz),X:TV(X),hand:[TR(tgt(1)),TR(tgt(-1))],epole:[TV(pole(1)),TV(pole(-1))],ankle:[TR(LL.ankle),TR(LR.ankle)],knee:[TR(LL.knee),TR(LR.knee)],hipT:[TR(LL.hip),TR(LR.hip)],wristB:[TR(AL.W),TR(AR.W)]};
+return {O,JW,tgtY,mode,J,props:O.slice(propStart)}}
 function a3Ease(anim,t){const sm=x=>x*x*(3-2*x);if(['sq','sqb'].includes(anim))return t<.05?0:t<.53?sm((t-.05)/.48):t<.63?1:t<.93?1-sm((t-.63)/.3):0;return t<.05?0:t<.35?sm((t-.05)/.3):t<.47?1:t<.95?1-sm((t-.47)/.48):0}
 function a3Colors(){return {base:[.23,.13,.12],bone:[.86,.8,.71],head:[.27,.25,.26],hair:[.12,.11,.12],top:[.24,.22,.25],idle:[.43,.19,.17],steel:[.72,.74,.78],plate:[.09,.09,.1],frame:[.16,.17,.19],pad:[.07,.07,.08],strap:[.55,.25,.08]}}
 function a3Heat(t,c){if(t<=0)return c.idle;let lo=[.62,.2,.1],mid=[1,.36,.08],hi=[1,.66,.2];return t<.3?V3.lerp(c.idle,lo,t/.3):t<.7?V3.lerp(lo,mid,(t-.3)/.4):V3.lerp(mid,hi,(t-.7)/.3)}
@@ -573,6 +580,77 @@ const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)A3.drag
 cv.addEventListener('wheel',e=>{e.preventDefault();A3.dist=Math.max(1.6,Math.min(5,A3.dist*(1+e.deltaY*.001)))},{passive:false});
 cv.addEventListener('dblclick',()=>{A3.yaw=.55;A3.pitch=.12;A3.dist=3.15})}
 function a3SyncBtns(){let b=document.getElementById('a3auto');if(b)b.classList.toggle('on',A3.auto);let p=document.getElementById('a3play');if(p){p.classList.toggle('on',A3.play);p.setAttribute('aria-label',A3.play?'Pausar':'Reproducir')}}
+/* ===== Modelo anatómico real (Three.js + Z-Anatomy/BodyParts3D) ===== */
+const RA_LM={"hipl": [0.0824, 0.8609, -0.0061], "kneel": [0.0776, 0.4348, -0.0347], "anklel": [0.0691, 0.0853, -0.0388], "toel": [0.0898, 0.043, 0.0396], "shoulderl": [0.1726, 1.3833, -0.0233], "elbowl": [0.2187, 1.1041, -0.0352], "wristl": [0.2598, 0.863, 0.0145], "handTl": [0.2736, 0.7738, 0.0357], "clavl": [0.03, 1.41, 0.07], "hipr": [-0.0824, 0.8609, -0.0061], "kneer": [-0.0776, 0.4348, -0.0347], "ankler": [-0.0691, 0.0853, -0.0388], "toer": [-0.0898, 0.043, 0.0396], "shoulderr": [-0.1726, 1.3833, -0.0233], "elbowr": [-0.2187, 1.1041, -0.0352], "wristr": [-0.2598, 0.863, 0.0145], "handTr": [-0.2736, 0.7738, 0.0357], "clavr": [-0.03, 1.41, 0.07], "hipC": [0.0, 0.8609, -0.0061], "L3": [0.0, 1.0451, -0.0298], "T10": [-0.0, 1.2027, -0.0603], "C7": [0.0, 1.4514, -0.0313], "C2": [-0.0, 1.5089, -0.0183], "headT": [0.0, 1.7055, -0.0183]};
+const RA={st:null,T:null,gltf:null,on:false};
+function raBase(){return new URL('anat3d/',location.href).href}
+function raLoad(){if(RA.st)return RA.st;RA.st=(async()=>{const T=await import(raBase()+'three-anat.min.js');const g=await new T.GLTFLoader().loadAsync(raBase()+'anatomia.glb');RA.T=T;RA.gltf=g;return true})();RA.st.catch(()=>{RA.st=null});return RA.st}
+function raDims(){const L=RA_LM,d=(a,b)=>Math.hypot(L[a][0]-L[b][0],L[a][1]-L[b][1],L[a][2]-L[b][2]);return {f:false,H:1,shW:Math.abs(L.shoulderl[0]),hipW:Math.abs(L.hipl[0]),bulk:1,torso:L.shoulderl[1]+.045-(L.hipC[1]+.05),upper:d('shoulderl','elbowl'),fore:d('elbowl','wristl'),thigh:d('hipl','kneel'),shin:d('kneel','anklel'),neck:.1,waist:.12,chest:.16}}
+function raStart(box){const T=RA.T;if(!T)return false;raStop();A3.dims=raDims();
+ const R=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(window.devicePixelRatio||1,2));R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ R.domElement.className='ra-cv';box.appendChild(R.domElement);
+ const S=new T.Scene(),pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;S.environmentIntensity=.55;
+ const C=new T.PerspectiveCamera(34,1,.05,40);
+ const key=new T.DirectionalLight(0xfff1e6,2.6);key.position.set(1.6,3.2,2.2);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-1.4,right:1.4,top:2.4,bottom:-.3,near:.5,far:8});key.shadow.bias=-.0006;key.shadow.normalBias=.02;S.add(key,key.target);
+ const rim=new T.DirectionalLight(0xff8a4a,1.7);rim.position.set(-2,1.8,-2.2);S.add(rim);const fill=new T.DirectionalLight(0x9fb4ff,.45);fill.position.set(-2.5,1,1.5);S.add(fill);S.add(new T.HemisphereLight(0x8a8f9a,0x1a1410,.35));
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d'),gr=cx.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(60,64,72,1)');gr.addColorStop(.55,'rgba(30,32,38,.75)');gr.addColorStop(1,'rgba(14,15,18,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
+ const floor=new T.Mesh(new T.CircleGeometry(1.6,64),new T.MeshStandardMaterial({map:new T.CanvasTexture(cv),transparent:true,roughness:.35,metalness:.1,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.material.map.colorSpace=T.SRGBColorSpace;S.add(floor);
+ const sh=new T.Mesh(new T.CircleGeometry(1.4,48),new T.ShadowMaterial({opacity:.5}));sh.rotation.x=-Math.PI/2;sh.position.y=.002;sh.receiveShadow=true;S.add(sh);
+ const root=RA.gltf.scene;S.add(root);const meshes={},mats={};let skel=null;
+ root.traverse(o=>{if(o.isSkinnedMesh||o.isMesh){let id=(o.name||'').replace(/^M_/,'').replace(/[._]\d+$/,'');if(!id&&o.parent)id=(o.parent.name||'').replace(/^M_/,'');o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;
+  if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();
+  let m=id==='bone'?new T.MeshStandardMaterial({color:0xe6dccb,roughness:.55,metalness:0,envMapIntensity:.8}):id==='tendon'?new T.MeshPhysicalMaterial({color:0xe9dfcf,roughness:.3,clearcoat:.6,clearcoatRoughness:.3}):new T.MeshPhysicalMaterial({color:0x7a2a22,roughness:.5,clearcoat:.55,clearcoatRoughness:.28,sheen:.6,sheenColor:new T.Color(0xff7a55),sheenRoughness:.5});
+  o.material=m;mats[id]=m;meshes[id]=o;if(o.isSkinnedMesh)skel=o.skeleton}});
+ root.updateMatrixWorld(true);const bones={};skel.bones.forEach((b,i)=>{bones[b.name]={b,rest:b.matrixWorld.clone()};b.matrixAutoUpdate=false;b.matrixWorldAutoUpdate=false});
+ const props=new T.Group();S.add(props);const pmat={steel:new T.MeshStandardMaterial({color:0xc9ccd2,metalness:1,roughness:.22}),plate:new T.MeshStandardMaterial({color:0x151517,metalness:.25,roughness:.55}),frame:new T.MeshStandardMaterial({color:0x2a2c31,metalness:.6,roughness:.4}),pad:new T.MeshStandardMaterial({color:0x121214,roughness:.8}),strap:new T.MeshStandardMaterial({color:0x8a3a10,roughness:.6})};
+ const pgeo={cyl:new T.CylinderGeometry(1,1,2,32),box:new T.BoxGeometry(2,2,2),sph:new T.SphereGeometry(1,24,16),spi:new T.SphereGeometry(1,24,16)};const pool=[];
+ const jg=new T.Group();S.add(jg);const jmat=new T.MeshBasicMaterial({color:0xffa53a,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthTest:false,depthWrite:false});const jgeo=new T.SphereGeometry(1,20,14);
+ RA.on=true;RA.ctx={T,R,S,C,meshes,mats,bones,props,pool,pmat,pgeo,jg,jmat,jgeo,box,key,t0:0,tgt:null};
+ const ro=new ResizeObserver(()=>raSize());ro.observe(box);RA.ctx.ro=ro;raSize();raGestures(R.domElement);R.setAnimationLoop(raFrame);return true}
+function raSize(){const c=RA.ctx;if(!c)return;const w=c.box.clientWidth,h=c.box.clientHeight;if(!w||!h)return;c.R.setSize(w,h,false);c.C.aspect=w/h;c.C.updateProjectionMatrix()}
+function raStop(){const c=RA.ctx;if(!c)return;c.R.setAnimationLoop(null);c.ro&&c.ro.disconnect();if(RA.gltf)c.S.remove(RA.gltf.scene);c.R.dispose();c.R.forceContextLoss&&c.R.forceContextLoss();c.R.domElement.remove();RA.ctx=null;RA.on=false}
+function raGestures(cv){let pts=new Map(),pinch=0;cv.style.touchAction='none';cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);A3.drag=true;A3.auto=false;a3SyncBtns()});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;let p=pts.get(e.pointerId);if(pts.size===1){A3.yaw-=(e.clientX-p[0])*.012;A3.pitch=Math.max(-.25,Math.min(.95,A3.pitch+(e.clientY-p[1])*.008))}pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){let [a,b]=[...pts.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)A3.dist=Math.max(1.4,Math.min(5,A3.dist*pinch/dd));pinch=dd}});
+ const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)A3.drag=false};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('wheel',e=>{e.preventDefault();A3.dist=Math.max(1.4,Math.min(5,A3.dist*(1+e.deltaY*.001)))},{passive:false});cv.addEventListener('dblclick',()=>{A3.yaw=.55;A3.pitch=.12;A3.dist=3.15})}
+function raV(a){return new RA.T.Vector3(a[0],a[1],a[2])}
+function raBasis(dir,lat){const T=RA.T,d=dir.clone().normalize();let l=lat.clone().sub(d.clone().multiplyScalar(lat.dot(d)));if(l.lengthSq()<1e-6){l=Math.abs(d.y)<.9?new T.Vector3(0,1,0):new T.Vector3(0,0,1);l.sub(d.clone().multiplyScalar(l.dot(d)))}l.normalize();const n=new T.Vector3().crossVectors(l,d);return new T.Matrix4().makeBasis(l,d,n)}
+function raRot(d0,l0,d1,l1){const F0=raBasis(d0,l0),F1=raBasis(d1,l1);return F1.multiply(F0.transpose())}
+function raSet(name,h0,R,h1){const c=RA.ctx,B=c.bones[name]||c.bones[name.replace('.','')];if(!B)return null;const T=c.T,M=new T.Matrix4().makeTranslation(h1.x,h1.y,h1.z).multiply(R).multiply(new T.Matrix4().makeTranslation(-h0.x,-h0.y,-h0.z));B.b.matrixWorld.copy(M).multiply(B.rest);return M}
+function raIk(S,Tg,a,b,pole){let d=V3.sub(Tg,S),L=Math.min(V3.len(d),a+b-1e-3),u=V3.norm(d),ca=Math.max(-1,Math.min(1,(a*a+L*L-b*b)/(2*a*L))),sa=Math.sqrt(1-ca*ca);let p=V3.sub(pole,V3.mul(u,V3.dot(pole,u)));p=V3.len(p)<1e-4?[0,0,1]:V3.norm(p);return V3.add(S,V3.add(V3.mul(u,a*ca),V3.mul(p,a*sa)))}
+function raFrame(t){const c=RA.ctx;if(!c)return;const T=c.T;let dt=Math.min(.05,(t-(c.t0||t))/1000);c.t0=t;if(A3.play)A3.ph=(A3.ph+dt/3.6)%1;if(A3.auto&&!A3.drag)A3.yaw+=dt*.22;
+ const sc=a3Build(),J=sc.J,L=RA_LM,v=raV,X=v(J.X);if(RA.noPose){c.C.position.set(0,1,3.4);c.C.lookAt(0,.9,0);c.R.render(c.S,c.C);return}
+ const tr=(m,p)=>v(p).applyMatrix4(m);
+ /* tronco */
+ const up0=new T.Vector3(0,1,0),x0=new T.Vector3(1,0,0);
+ const Rp=raRot(up0,x0,v(J.pu),X),Rt=raRot(up0,x0,v(J.td),X),Ra=new T.Matrix4();{const q1=new T.Quaternion().setFromRotationMatrix(Rp),q2=new T.Quaternion().setFromRotationMatrix(Rt);Ra.makeRotationFromQuaternion(q1.slerp(q2,.5))}
+ const hipC0=v(L.hipC),Mp=raSet('pelvis',hipC0,Rp,v(J.pel));
+ const L30=v(L.L3),L3=tr(Mp,L.L3),Ma=raSet('abdomen',L30,Ra,L3),T100=v(L.T10),T10=tr(Ma,L.T10),Mc=raSet('chest',T100,Rt,T10),C70=v(L.C7),C7=tr(Mc,L.C7),Mn=raSet('neck',C70,Rt,C7),C2=tr(Mn,L.C2);raSet('head',v(L.C2),Rt,C2);
+ /* brazos y piernas */
+ ['l','r'].forEach((s,i)=>{const sg=i?-1:1;
+  raSet('clav.'+s,v(L['clav'+s]),Rt,tr(Mc,L['clav'+s]));
+  const S0=v(L['shoulder'+s]),Sw=tr(Mc,L['shoulder'+s]),E0=v(L['elbow'+s]),W0=v(L['wrist'+s]),ua=S0.distanceTo(E0),fa=E0.distanceTo(W0);
+  const Sa=[Sw.x,Sw.y,Sw.z],E=raIk(Sa,J.hand[i],ua,fa,J.epole[i]),Ev=v(E),Wv=v(V3.add(E,V3.mul(V3.norm(V3.sub(J.hand[i],E)),fa)));
+  const du=Ev.clone().sub(Sw),df=Wv.clone().sub(Ev);let lat=new T.Vector3().crossVectors(df,du);if(lat.lengthSq()<1e-6)lat=X.clone().multiplyScalar(sg);else{lat.normalize();if(lat.dot(X)*sg<0)lat.negate()}
+  const ru=raRot(E0.clone().sub(S0),x0.clone().multiplyScalar(sg),du,lat);raSet('uarm.'+s,S0,ru,Sw);const rf=raRot(W0.clone().sub(E0),x0.clone().multiplyScalar(sg),df,lat);raSet('farm.'+s,E0,rf,Ev);raSet('hand.'+s,W0,rf,Wv);
+  const H0=v(L['hip'+s]),Hw=tr(Mp,L['hip'+s]),K0=v(L['knee'+s]),A0=v(L['ankle'+s]),th=H0.distanceTo(K0),shn=K0.distanceTo(A0);
+  const kp=V3.sub(J.knee[i],J.hipT[i]);const Kk=raIk([Hw.x,Hw.y,Hw.z],J.ankle[i],th,shn,V3.add(V3.mul(V3.norm(kp),1),V3.mul(J.pz||[0,0,1],.2))),Kv=v(Kk),Av=v(V3.add(Kk,V3.mul(V3.norm(V3.sub(J.ankle[i],Kk)),shn)));
+  const rt=raRot(K0.clone().sub(H0),x0,Kv.clone().sub(Hw),X),rs=raRot(A0.clone().sub(K0),x0,Av.clone().sub(Kv),X);raSet('thigh.'+s,H0,rt,Hw);raSet('shin.'+s,K0,rs,Kv);raSet('foot.'+s,A0,sc.mode==='hang'?rs:new T.Matrix4(),Av)});
+ raSet('root',new T.Vector3(),new T.Matrix4(),new T.Vector3());
+ /* color por % */
+ const d=ANAT[A3.key]||{},m=d.m||{},mx=Math.max(1,...Object.values(m)),jv=A3.view==='j',now=performance.now();
+ for(const id in c.mats){if(id==='bone'||id==='tendon')continue;const mt=c.mats[id],pc=m[id]||0,tt=pc/mx;let col=jv?[.43,.19,.17]:a3Heat(tt,a3Colors()),em=jv?0:(pc?.5*tt*tt:0);
+  if(A3.focus){if(A3.focus===id){const pl=.5+.5*Math.sin(now/180);em+=.4*pl}else{col=V3.lerp(col,[.43,.19,.17],.6);em*=.25}}
+  mt.color.setRGB(col[0],col[1],col[2],T.SRGBColorSpace);mt.emissive.setRGB(col[0]*em,col[1]*em*.8,col[2]*em*.6,T.SRGBColorSpace)}
+ /* implementos */
+ const pr=sc.props;while(c.pool.length<pr.length){const mm=new T.Mesh(c.pgeo.cyl,c.pmat.steel);mm.castShadow=true;mm.receiveShadow=true;mm.matrixAutoUpdate=false;c.props.add(mm);c.pool.push(mm)}
+ c.pool.forEach((mm,k)=>{const o=pr[k];if(!o){mm.visible=false;return}mm.visible=true;mm.geometry=c.pgeo[o.g]||c.pgeo.sph;const cc=o.c;mm.material=cc[0]>.6&&cc[1]>.6?c.pmat.steel:cc[0]>.4&&cc[1]<.3?c.pmat.strap:cc[0]<.11?(o.g==='box'?c.pmat.pad:c.pmat.plate):c.pmat.frame;
+  const f=o.f,s=o.s;mm.matrix.set(f.x[0]*s[0],f.y[0]*s[1],f.z[0]*s[2],f.o[0],f.x[1]*s[0],f.y[1]*s[1],f.z[1]*s[2],f.o[1],f.x[2]*s[0],f.y[2]*s[1],f.z[2]*s[2],f.o[2],0,0,0,1);mm.matrixWorldNeedsUpdate=true});
+ /* articulaciones */
+ const jw=jv?sc.JW:[];while(c.jg.children.length<jw.length)c.jg.add(new T.Mesh(c.jgeo,c.jmat));c.jg.children.forEach((mm,k)=>{const j=jw[k];if(!j){mm.visible=false;return}mm.visible=true;let r=.025+.055*j.v;if(A3.focusJ===j.id)r*=1.2+.2*Math.sin(now/180);mm.position.set(j.o[0],j.o[1],j.o[2]);mm.scale.setScalar(r)});
+ c.jmat.opacity=.75;
+ /* cámara */
+ c.tgt=c.tgt==null?sc.tgtY:c.tgt+(sc.tgtY-c.tgt)*.1;const cp=Math.cos(A3.pitch),eye=[Math.sin(A3.yaw)*cp*A3.dist,c.tgt+Math.sin(A3.pitch)*A3.dist,.1+Math.cos(A3.yaw)*cp*A3.dist];c.C.position.set(eye[0],eye[1],eye[2]);c.C.lookAt(0,c.tgt,.1);
+ c.R.render(c.S,c.C)}
 /* ===== Hoja de anatomía ===== */
 const ANAT_FAM=[['dl','Peso muerto',[['dl_bar','Barra'],['dl_hex','Hexagonal']]],['sq','Sentadilla',[['sq_bar','Barra'],['sq_hex','Hexagonal'],['sq_belt','Belt squat']]],['bench','Press banca',[['bench','Barra']]],
 ['ohp','Press militar',[['ohp_bar','Barra'],['ohp_db','Mancuernas']]],['row','Remo',[['row_bar','Barra'],['row_db','Mancuerna'],['row_mach','Máquina']]],['chin','Dominadas',[['chin','Supino']]]];
@@ -586,10 +664,10 @@ function openAnat(name,variant){let k=name?anatKey(name,variant):'dl_bar';anatCt
 closeAnat(true);let w=document.createElement('div');w.id='anat';w.className='sheet-wrap';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Anatomía del ejercicio');
 w.innerHTML=`<div class="sheet-bg" onclick="closeAnat()"></div><div class="sheet"><div class="grab"></div><div id="anatBody"></div></div>`;document.body.appendChild(w);document.documentElement.classList.add('lock');
 anatRender(true);requestAnimationFrame(()=>w.classList.add('in'))}
-function closeAnat(now){let w=document.getElementById('anat');a3Stop();if(A3.gl){let x=A3.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();A3.gl=null}A3.cv=null;if(!w)return;document.documentElement.classList.remove('lock');if(now===true){w.remove();return}w.classList.remove('in');setTimeout(()=>w.remove(),280)}
+function closeAnat(now){let w=document.getElementById('anat');a3Stop();raStop();if(A3.gl){let x=A3.gl.getExtension('WEBGL_lose_context');if(x)x.loseContext();A3.gl=null}A3.cv=null;if(!w)return;document.documentElement.classList.remove('lock');if(now===true){w.remove();return}w.classList.remove('in');setTimeout(()=>w.remove(),280)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('anat'))closeAnat()});
 function anatSet(k){anatCtx.key=k;A3.key=k;A3.focus=null;A3.focusJ=null;A3.ph=0;anatRender(false)}
-function anatSex(s){A3.sex=s;anatRender(false)}function anatView(v){A3.view=v;A3.focus=null;A3.focusJ=null;anatRender(false)}
+function anatSex(s){if(A3.sex===s)return;A3.sex=s;anatRender(false);anatViewer()}function anatView(v){A3.view=v;A3.focus=null;A3.focusJ=null;anatRender(false)}
 function anatFocus(id,j){if(j){A3.focusJ=A3.focusJ===id?null:id;A3.focus=null;if(A3.view!=='j')A3.view='j'}else{A3.focus=A3.focus===id?null:id;A3.focusJ=null;if(A3.view!=='m')A3.view='m'}anatRender(false)}
 function anatToggle(w){if(w==='play')A3.play=!A3.play;else A3.auto=!A3.auto;a3SyncBtns()}
 function anatBars(obj,names,j){let e=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]),mx=e.length?e[0][1]:1,f=j?A3.focusJ:A3.focus;return e.map(([k,v],i)=>`<button type="button" class="mrow${f===k?' sel':''}${j?' j':''}" onclick="anatFocus('${k}',${j?1:0})"><span class="mname"><i class="rank">${i+1}</i><span>${esc(names[k]||k)}${j&&(ANAT_MVF[anatFamOf(anatCtx.key)]||{})[k]?`<small class="msub">${esc(ANAT_MVF[anatFamOf(anatCtx.key)][k][0])}</small>`:''}</span></span><b class="mpct">${v}<small>%</small></b><span class="mbar"><span style="width:${Math.max(4,v/mx*100)}%"></span></span></button>`).join('')}
@@ -598,11 +676,11 @@ let ctx=anatCtx.name?`<p class="sheet-ctx">Desde tu registro: <b>${esc(anatCtx.n
 let famChips=`<div class="chips scroll">${ANAT_FAM.map(f=>`<button type="button" class="${fam&&fam[0]===f[0]?'active':''}" onclick="anatSet('${f[2][0][0]}')">${esc(f[1])}</button>`).join('')}</div>`;
 if(!d){if(A3.cv){a3Stop()}box.innerHTML=`<div class="sheet-head"><div><small class="eyebrow">Anatomía del ejercicio</small><h2>${esc(anatCtx.name||'Ejercicio')}</h2></div><button type="button" class="icon-btn" onclick="closeAnat()" aria-label="Cerrar">${ICON.close}</button></div>
 <div class="empty-anat"><b>Sin datos</b><p>Todavía no tengo una estimación con respaldo bibliográfico para este ejercicio, así que no muestro porcentajes inventados.</p><p class="muted">Puedes explorar los ejercicios que sí tienen datos:</p></div>${famChips}`;return}
-if(first||!document.getElementById('a3cv')){box.innerHTML=`<div class="sheet-head"><div><small class="eyebrow">Anatomía del ejercicio</small><h2 id="anatTitle"></h2></div><button type="button" class="icon-btn" onclick="closeAnat()" aria-label="Cerrar">${ICON.close}</button></div>${ctx}
-<div id="anatChips"></div><div class="viewer"><canvas id="a3cv" aria-label="Modelo 3D animado"></canvas><div class="v-top"><div class="seg sm" id="a3sex"></div><div class="v-btns"><button type="button" id="a3play" class="round on" onclick="anatToggle('play')" aria-label="Pausar">${ICON.play}</button><button type="button" id="a3auto" class="round on" onclick="anatToggle('auto')" aria-label="Giro automático">${ICON.spin}</button></div></div>
+if(first||!document.getElementById('a3stage')){box.innerHTML=`<div class="sheet-head"><div><small class="eyebrow">Anatomía del ejercicio</small><h2 id="anatTitle"></h2></div><button type="button" class="icon-btn" onclick="closeAnat()" aria-label="Cerrar">${ICON.close}</button></div>${ctx}
+<div id="anatChips"></div><div class="viewer"><div id="a3stage" class="stage" aria-label="Modelo 3D animado"></div><div class="v-load" id="a3load" hidden><i></i><span>Cargando modelo anatómico…</span></div><div class="v-top"><div class="seg sm" id="a3sex"></div><div class="v-btns"><button type="button" id="a3play" class="round on" onclick="anatToggle('play')" aria-label="Pausar">${ICON.play}</button><button type="button" id="a3auto" class="round on" onclick="anatToggle('auto')" aria-label="Giro automático">${ICON.spin}</button></div></div>
 <div class="v-bot"><div class="seg sm" id="a3view"></div></div><div class="v-fail" id="a3fail" hidden>Este navegador no pudo iniciar el modelo 3D. Los porcentajes y las fuentes siguen disponibles abajo.</div></div>
-<div class="hint-row"><div class="legend"><span>Dominancia: menor</span><i></i><span>mayor</span></div></div><p class="hint">Arrastra para girar · pellizca para acercar · toca un músculo de la lista para resaltarlo</p><div id="anatLists"></div>`;
-let ok=a3Start(document.getElementById('a3cv'));if(!ok)document.getElementById('a3fail').hidden=false}
+<p class="fid" id="a3fid"></p><div class="hint-row"><div class="legend"><span>Dominancia: menor</span><i></i><span>mayor</span></div></div><p class="hint">Arrastra para girar · pellizca para acercar · toca un músculo de la lista para resaltarlo</p><div id="anatLists"></div>`;
+anatViewer()}
 document.getElementById('anatTitle').textContent=d.t;
 document.getElementById('anatChips').innerHTML=famChips+(fam&&fam[2].length>1?`<div class="seg full">${fam[2].map(v=>`<button type="button" class="${v[0]===k?'active':''}" onclick="anatSet('${v[0]}')">${esc(v[1])}</button>`).join('')}</div>`:'');
 document.getElementById('a3sex').innerHTML=[['m','Masculino'],['f','Femenino']].map(([v,l])=>`<button type="button" class="${A3.sex===v?'active':''}" onclick="anatSex('${v}')">${l}</button>`).join('');
@@ -613,7 +691,7 @@ document.getElementById('anatLists').innerHTML=`<section class="glass"><div clas
 <section class="glass why"><details open><summary>Por qué estos porcentajes</summary><p>${esc(d.w)}</p>${anatCtx.name&&/el[aá]stico/i.test(anatCtx.variant)?'<p>Con elástico, la ayuda es mayor abajo, así que la parte inicial exige menos al dorsal; el reparto entre músculos se mantiene parecido.</p>':''}${A3.uni&&k==='row_mach'?'<p>En la versión unilateral, los oblicuos trabajan algo más para evitar la rotación del tronco.</p>':''}
 <div class="caveat"><b>Criterio.</b> Son mi estimación, no un dato medido. Combiné la amplitud EMG normalizada que reportan los estudios, los momentos articulares o el esfuerzo relativo cuando existen, y el tamaño del músculo. La EMG indica excitación y no la fuerza que aporta cada músculo (Vigotsky 2018), así que léelos como orientación, no como precisión de un punto.</div></details></section>
 <section class="glass refs"><details><summary>Fuentes (${refs.length+1})</summary><ol>${refs.concat([ANAT_REFS.vig2018]).map(r=>`<li><b>${esc(r.a)} (${r.y})</b> ${esc(r.t)}. <i>${esc(r.j)}</i>.<span class="rk">${esc(r.k)}</span><a href="https://doi.org/${esc(r.d)}" target="_blank" rel="noopener">doi:${esc(r.d)}</a></li>`).join('')}</ol><small>Referencias comprobadas en PubMed. Los enlaces necesitan conexión.</small></details></section>
-<p class="fid">Modelo procedural estilizado, dibujado en el propio archivo para funcionar sin conexión: los músculos son volúmenes simplificados, no una malla anatómica.</p>`;a3SyncBtns()}
+<section class="glass refs"><details><summary>Créditos del modelo 3D</summary><p class="cred">Modelo anatómico masculino: <b>Z-Anatomy</b>, el atlas 3D libre de anatomía (Gauthier Kervyn, Marcin Zielinski), CC BY-SA 4.0, basado en <b>BodyParts3D</b> © The Database Center for Life Science, CC BY-SA 2.1 Japón.</p><p class="cred">Cambios hechos aquí: selección de músculos y huesos, simplificación de mallas, esqueleto interno para la animación y colores por % de dominancia. Este modelo derivado (anatomia.glb) se comparte bajo la misma licencia, CC BY-SA 4.0.</p><p class="cred">Motor 3D: <b>three.js</b>, licencia MIT. La figura femenina es un modelo propio estilizado.</p><a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0</a> · <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> · <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">BodyParts3D</a></details></section>`;a3SyncBtns()}
 
 const NAVI={'Entrenamiento':['Registrar','<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/>'],'Próxima sesión':['Próxima','<rect x="4" y="5.5" width="16" height="14" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M10 14.8h5m-1.8-1.8 1.8 1.8-1.8 1.8"/>'],
 'Historial':['Historial','<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'],'Progreso':['Progreso','<path d="M4 19h16M6.5 15l4-4.5 3 3L18.5 7"/>'],'Ajustes':['Ajustes','<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>']};
@@ -625,4 +703,12 @@ function importCard(){if(db.sessions.length)return '';return `<section class="im
 <p>Esta página guarda sus datos aparte de la app del ícono. Para ver aquí tus entrenamientos anteriores, elige el respaldo que exportaste desde la app (Ajustes → Exportar respaldo JSON).</p>
 <label class="filebtn">Elegir respaldo (.json)<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label><small>Tus datos no salen del teléfono: el archivo se lee solo en esta página.</small></section>`}
 let uiEnterT=0;function uiEnter(){let a=document.getElementById('app');if(!a)return;a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter');clearTimeout(uiEnterT);uiEnterT=setTimeout(()=>a.classList.remove('enter'),900)}
+
+function anatViewer(){const st=document.getElementById('a3stage'),ld=document.getElementById('a3load'),fl=document.getElementById('a3fail'),fid=document.getElementById('a3fid');if(!st)return;
+ a3Stop();raStop();st.innerHTML='';if(fl)fl.hidden=true;
+ const proc=msg=>{if(!document.getElementById('a3stage'))return;st.innerHTML='<canvas id="a3cv"></canvas>';if(ld)ld.hidden=true;const ok=a3Start(document.getElementById('a3cv'));if(!ok&&fl)fl.hidden=false;if(fid)fid.textContent=msg};
+ if(A3.sex==='f'){proc('Figura femenina estilizada, dibujada en el propio archivo. No encontré una malla anatómica femenina libre de calidad comparable, así que la anatomía real está solo en el modelo masculino.');return}
+ if(ld)ld.hidden=false;if(fid)fid.textContent='Malla anatómica real (Z-Anatomy, a partir de BodyParts3D) sobre un cuerpo masculino estándar, no una figura atlética esculpida.';
+ raLoad().then(()=>{if(!document.getElementById('a3stage')||A3.sex!=='m')return;if(ld)ld.hidden=true;let ok=false;try{ok=raStart(st)}catch(e){console.error(e);ok=false}if(!ok)proc('No se pudo iniciar el modelo anatómico en este navegador; muestro la figura estilizada.')})
+ .catch(e=>{console.warn('anat3d',e);proc('No se pudo cargar el modelo anatómico (sin conexión o archivo no disponible); muestro la figura estilizada.')})}
 migrateData();restoreDraft();render();</script></html>
