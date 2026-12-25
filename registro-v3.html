@@ -113,7 +113,7 @@ button,select,input:not([type=checkbox]){min-height:44px}.choices button{min-hei
 .fid{font-size:12px;color:var(--dim);text-align:center;margin:6px 8px 0}.empty-anat{padding:18px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin:8px 0 12px}.empty-anat b{font:650 18px var(--sfd)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* plantillas */
-.preset{display:flex!important;align-items:flex-start;gap:12px;width:100%;min-width:100%!important}
+.preset{display:flex!important;flex-direction:column;align-items:stretch;gap:7px;width:100%;min-width:100%!important}
 .pnum{flex:0 0 auto;width:26px;height:26px;margin-top:1px;display:grid;place-items:center;border-radius:9px;font:650 13px var(--num);background:rgba(255,255,255,.07);color:#cfcac2;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .preset.active .pnum{background:var(--grad);color:#fff}
 .prow{flex:1;display:flex;align-items:flex-start;gap:8px;min-width:0}.pblk{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -147,6 +147,7 @@ button:active{transform:scale(.97);filter:brightness(1.08)}.choices button,.pres
 .v-load i{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--accent-hi);animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .cred{font-size:13px;color:#cfcac2;line-height:1.5;margin:8px 0}.cred b{color:#f0ece5;font-weight:600}.refs details>a{color:var(--accent-hi);text-decoration:none;font-size:13px;font-weight:550}
 .v-load[hidden]{display:none}
+.plab{font:600 11px var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.preset.active .plab{color:var(--accent-hi)}
 </style><main><header><div class="hd"><h1><span class="eb">Registro de</span><span class="wm">Fuerza</span></h1><span id="profileNames">Persona 1 · Persona 2</span><small>Entrenamiento, historial y progresión</small></div><div class="hbtns"><button type="button" id="recBtn" class="pr" onclick="show('Récords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Récords</button><button type="button" class="anat-btn" onclick="openAnat()" aria-label="Explorar anatomía de los ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M6 8.2c2 .9 4 1.3 6 1.3s4-.4 6-1.3M12 9.6v5.2M12 14.8l-3 6.4M12 14.8l3 6.4M8.6 12.2 6 8.2M15.4 12.2 18 8.2"/></svg><span>Anatomía</span></button></div></header><nav id="nav"></nav><div id="status" role="status"></div><div id="app"><section><h2>Abre la aplicación en Safari</h2><p>Si no aparecen los controles, este visor no está ejecutando el contenido interactivo. Abre la dirección web en Safari o Chrome.</p></section></div></main><script>
 'use strict';
 if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){i=Math.trunc(i);return this[i<0?this.length+i:i]},configurable:true,writable:true});
@@ -154,7 +155,7 @@ if(!Object.fromEntries)Object.fromEntries=function(entries){let o={};for(let pai
 if(!Array.prototype.flatMap)Object.defineProperty(Array.prototype,'flatMap',{value:function(fn){return [].concat.apply([],this.map(fn))},configurable:true,writable:true});
 const $=id=>document.getElementById(id),people=['P1','P2'];
 const routines=[['Peso muerto','Press militar'],['Sentadillas','Dominadas'],['Peso muerto','Press banca'],['Sentadillas','Remo'],['Peso muerto','Remo'],['Peso muerto','Dominadas'],['Sentadillas','Press banca'],['Sentadillas','Press militar']];
-const names=['Cadera + Empuje','Rodilla + Tracción (dominadas)','Cadera + Empuje (banca)','Rodilla + Tracción (remo)','Tracción + Tracción','Tracción + Tracción (dominadas)','Empuje + Empuje','Empuje + Empuje'];
+const names=routines.map((r,i)=>'Plantilla '+(i+1)+': '+r.join(' + '));
 const patterns=['Empuje','Tracción'],groups=['Tren inferior','Tren superior','Otro'],key='module.x7k29.registro.v1';
 const routineMeta=[{lower:'Tracción',upper:'Empuje'},{lower:'Empuje',upper:'Tracción'},{lower:'Tracción',upper:'Empuje'},{lower:'Empuje',upper:'Tracción'},{lower:'Tracción',upper:'Tracción'},{lower:'Tracción',upper:'Tracción'},{lower:'Empuje',upper:'Empuje'},{lower:'Empuje',upper:'Empuje'}];
 const exerciseCatalog=[
@@ -698,7 +699,7 @@ const NAVI={'Entrenamiento':['Registrar','<rect x="4" y="4" width="16" height="1
 function navHTML(t){let n=NAVI[t]||[t,''];return `<svg viewBox="0 0 24 24" aria-hidden="true">${n[1]}</svg><span>${n[0]}</span>`}
 function presetHTML(p,a,r,i){let blk=e=>{let lx=last(p,e,draft&&draft.date),v=lx?lx.x.variant:variants(p,e)[0],k=anatKey(e,v),mv=k?anatMoves(k,2):[];
  return `<span class="pblk"><b>${esc(e)}</b><small>${mv.length?mv.map(m=>`<span class="mv">${esc(m[0])}<i>${m[1]}%</i></span>`).join(''):'<span class="mv">Sin datos</span>'}</small></span>`};
- return `<button type="button" class="preset ${a.routine===i+1?'active':''}" onclick="setRoutine('${p}',${i+1})" aria-label="Plantilla ${i+1}: ${esc(r.join(' más '))}"><span class="pnum">${i+1}</span><span class="prow">${blk(r[0])}<span class="pplus">+</span>${blk(r[1])}</span></button>`}
+ return `<button type="button" class="preset ${a.routine===i+1?'active':''}" onclick="setRoutine('${p}',${i+1})" aria-label="Plantilla ${i+1}: ${esc(r.join(' más '))}"><span class="plab">Plantilla ${i+1}</span><span class="prow">${blk(r[0])}<span class="pplus">+</span>${blk(r[1])}</span></button>`}
 function importCard(){if(db.sessions.length)return '';return `<section class="import"><div class="imp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></div><h2>Carga tu historial</h2>
 <p>Esta página guarda sus datos aparte de la app del ícono. Para ver aquí tus entrenamientos anteriores, elige el respaldo que exportaste desde la app (Ajustes → Exportar respaldo JSON).</p>
 <label class="filebtn">Elegir respaldo (.json)<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label><small>Tus datos no salen del teléfono: el archivo se lee solo en esta página.</small></section>`}
