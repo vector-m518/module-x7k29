@@ -155,7 +155,7 @@ if(!Object.fromEntries)Object.fromEntries=function(entries){let o={};for(let pai
 if(!Array.prototype.flatMap)Object.defineProperty(Array.prototype,'flatMap',{value:function(fn){return [].concat.apply([],this.map(fn))},configurable:true,writable:true});
 const $=id=>document.getElementById(id),people=['P1','P2'];
 const routines=[['Peso muerto','Press militar'],['Sentadillas','Dominadas'],['Peso muerto','Press banca'],['Sentadillas','Remo'],['Peso muerto','Remo'],['Peso muerto','Dominadas'],['Sentadillas','Press banca'],['Sentadillas','Press militar']];
-const names=routines.map((r,i)=>'Plantilla '+(i+1)+': '+r.join(' + '));
+const tcase=x=>String(x).replace(/(^|\s)(\S)/g,(m,a,c)=>a+c.toUpperCase());const names=routines.map(r=>r.map(tcase).join(' + '));
 const patterns=['Empuje','Tracción'],groups=['Tren inferior','Tren superior','Otro'],key='module.x7k29.registro.v1';
 const routineMeta=[{lower:'Tracción',upper:'Empuje'},{lower:'Empuje',upper:'Tracción'},{lower:'Tracción',upper:'Empuje'},{lower:'Empuje',upper:'Tracción'},{lower:'Tracción',upper:'Tracción'},{lower:'Tracción',upper:'Tracción'},{lower:'Empuje',upper:'Empuje'},{lower:'Empuje',upper:'Empuje'}];
 const exerciseCatalog=[
@@ -698,8 +698,8 @@ const NAVI={'Entrenamiento':['Registrar','<rect x="4" y="4" width="16" height="1
 'Historial':['Historial','<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'],'Progreso':['Progreso','<path d="M4 19h16M6.5 15l4-4.5 3 3L18.5 7"/>'],'Ajustes':['Ajustes','<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>']};
 function navHTML(t){let n=NAVI[t]||[t,''];return `<svg viewBox="0 0 24 24" aria-hidden="true">${n[1]}</svg><span>${n[0]}</span>`}
 function presetHTML(p,a,r,i){let blk=e=>{let lx=last(p,e,draft&&draft.date),v=lx?lx.x.variant:variants(p,e)[0],k=anatKey(e,v),mv=k?anatMoves(k,2):[];
- return `<span class="pblk"><b>${esc(e)}</b><small>${mv.length?mv.map(m=>`<span class="mv">${esc(m[0])}<i>${m[1]}%</i></span>`).join(''):'<span class="mv">Sin datos</span>'}</small></span>`};
- return `<button type="button" class="preset ${a.routine===i+1?'active':''}" onclick="setRoutine('${p}',${i+1})" aria-label="Plantilla ${i+1}: ${esc(r.join(' más '))}"><span class="plab">Plantilla ${i+1}</span><span class="prow">${blk(r[0])}<span class="pplus">+</span>${blk(r[1])}</span></button>`}
+ return `<span class="pblk"><b>${esc(tcase(e))}</b><small>${mv.length?mv.map(m=>`<span class="mv">${esc(m[0])}<i>${m[1]}%</i></span>`).join(''):'<span class="mv">Sin datos</span>'}</small></span>`};
+ return `<button type="button" class="preset ${a.routine===i+1?'active':''}" onclick="setRoutine('${p}',${i+1})" aria-label="Plantilla ${i+1}: ${esc(r.join(' más '))}"><span class="prow">${blk(r[0])}<span class="pplus">+</span>${blk(r[1])}</span></button>`}
 function importCard(){if(db.sessions.length)return '';return `<section class="import"><div class="imp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></div><h2>Carga tu historial</h2>
 <p>Esta página guarda sus datos aparte de la app del ícono. Para ver aquí tus entrenamientos anteriores, elige el respaldo que exportaste desde la app (Ajustes → Exportar respaldo JSON).</p>
 <label class="filebtn">Elegir respaldo (.json)<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label><small>Tus datos no salen del teléfono: el archivo se lee solo en esta página.</small></section>`}
