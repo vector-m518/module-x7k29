@@ -112,6 +112,36 @@ button,select,input:not([type=checkbox]){min-height:44px}.choices button{min-hei
 .refs .rk{display:block;color:#a9aeb5;margin-top:3px}.refs a{display:inline-block;margin-top:3px;color:var(--accent-hi);text-decoration:none;font-weight:550;word-break:break-all}
 .fid{font-size:12px;color:var(--dim);text-align:center;margin:6px 8px 0}.empty-anat{padding:18px;border-radius:18px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin:8px 0 12px}.empty-anat b{font:650 18px var(--sfd)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* plantillas */
+.preset{display:flex!important;align-items:flex-start;gap:12px;width:100%;min-width:100%!important}
+.pnum{flex:0 0 auto;width:26px;height:26px;margin-top:1px;display:grid;place-items:center;border-radius:9px;font:650 13px var(--num);background:rgba(255,255,255,.07);color:#cfcac2;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.preset.active .pnum{background:var(--grad);color:#fff}
+.prow{flex:1;display:flex;align-items:flex-start;gap:8px;min-width:0}.pblk{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:3px}
+.pblk b{font:650 15.5px/1.2 var(--sfd);letter-spacing:-.015em;color:#fff}.pblk small{display:flex;flex-direction:column;gap:1px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.pblk .mv{display:flex;justify-content:space-between;gap:6px}.pblk .mv i{font:600 11.5px var(--num);font-style:normal;color:#d9d3ca}.preset.active .pblk .mv i{color:#ffc9ad}
+.pplus{flex:0 0 auto;font:300 20px/1 var(--sfd);color:var(--accent-hi);margin-top:-1px}
+/* importar */
+.import{text-align:center;padding:26px 20px;background:radial-gradient(420px 220px at 50% 0%,rgba(255,90,20,.18),transparent 70%),linear-gradient(180deg,#17191d,#111317)}
+.imp-ic{width:54px;height:54px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;background:var(--grad);box-shadow:0 14px 30px -12px rgba(255,90,20,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.imp-ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.import p{color:#cfcac2;font-size:14.5px;line-height:1.55;margin-bottom:16px}
+.filebtn{position:relative;display:inline-flex!important;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;margin:0 0 10px!important;border-radius:16px;background:var(--grad);color:#fff!important;font:650 16px var(--sf)!important;letter-spacing:-.01em!important;text-transform:none!important;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 26px -12px rgba(255,90,20,.85)}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;min-height:0;padding:0}.import small{display:block;color:var(--dim)}
+input[type=file]{padding:10px;font-size:14px;color:var(--muted)}input[type=file]::file-selector-button,input[type=file]::-webkit-file-upload-button{margin-right:12px;padding:9px 14px;border:1px solid rgba(255,125,64,.5);border-radius:11px;background:rgba(255,90,20,.14);color:#ffd5c0;font:600 14px var(--sf)}
+/* efectos */
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+#app.enter>section{animation:rise .55s var(--ease) both}#app.enter>section:nth-child(2){animation-delay:.05s}#app.enter>section:nth-child(3){animation-delay:.1s}#app.enter>section:nth-child(4){animation-delay:.15s}#app.enter>section:nth-child(n+5){animation-delay:.2s}
+section::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.02) 35%,transparent 60%,rgba(255,90,20,.08));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-4%,3%,0) scale(1.08)}}body::before{animation:drift 22s ease-in-out infinite alternate}
+@keyframes sheen{0%,70%{background-position:-160% 0}100%{background-position:260% 0}}
+h1 .wm{background:linear-gradient(105deg,#fff 0%,#d9d4cc 40%,#fff6ef 50%,#c9c4bc 60%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:sheen 7s ease-in-out infinite}
+button.primary,.filebtn{overflow:hidden;position:relative}button.primary::after,.filebtn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:sweep 5.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,78%{left:-60%}100%{left:130%}}
+button:active{transform:scale(.97);filter:brightness(1.08)}.choices button,.preset{transition:transform .15s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.preset.active{box-shadow:0 0 0 1px rgba(255,125,64,.35),0 14px 30px -18px rgba(255,90,20,.7)!important}
+.stat{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 30px -22px rgba(0,0,0,.9)}
+.viewer::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 50% 8%,rgba(255,240,225,.09),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.msub{display:block;font-size:12px;color:var(--dim);margin-top:1px}
 </style><main><header><div class="hd"><h1><span class="eb">Registro de</span><span class="wm">Fuerza</span></h1><span id="profileNames">Persona 1 · Persona 2</span><small>Entrenamiento, historial y progresión</small></div><div class="hbtns"><button type="button" id="recBtn" class="pr" onclick="show('Récords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Récords</button><button type="button" class="anat-btn" onclick="openAnat()" aria-label="Explorar anatomía de los ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M6 8.2c2 .9 4 1.3 6 1.3s4-.4 6-1.3M12 9.6v5.2M12 14.8l-3 6.4M12 14.8l3 6.4M8.6 12.2 6 8.2M15.4 12.2 18 8.2"/></svg><span>Anatomía</span></button></div></header><nav id="nav"></nav><div id="status" role="status"></div><div id="app"><section><h2>Abre la aplicación en Safari</h2><p>Si no aparecen los controles, este visor no está ejecutando el contenido interactivo. Abre la dirección web en Safari o Chrome.</p></section></div></main><script>
 'use strict';
 if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){i=Math.trunc(i);return this[i<0?this.length+i:i]},configurable:true,writable:true});
@@ -180,7 +210,7 @@ function recordsText(p){let b=bodyStats(p),L=['*RÉCORDS PERSONALES*','_'+displa
 function recLine(r){let tag=r.key==='real'?'<i class="tag real">Real</i>':r.key==='est'?'<i class="tag est">Estimado</i>':'';if(r.none)return `<div class="rec-line"><div><span>${esc(r.label)}${tag}</span><small class="rec-det">Ninguna serie de 1 repetición registrada</small></div><b class="rec-none">Sin registro</b></div>`;return `<div class="rec-line"><div><span>${esc(r.label)}${tag}</span>${r.det?`<small class="rec-det">${esc(r.det)}</small>`:''}<small class="rec-date">${esc(shortDate(r.date))}${r.del?' · descarga':''}</small></div><b>${fmt(r.v)} ${esc(r.u)}</b></div>`}
 function records(){if(!people.includes(recPerson))recPerson=people[0];let p=recPerson,data=recordsData(p),b=bodyStats(p),txt=recordsText(p);let body=b?`<div class="stats">${[['Actual',b.last],['Mínimo',b.min],['Máximo',b.max],['Inicial',b.first]].map(([l,a])=>`<div class="stat"><small>${l}</small><b>${fmt(a.v)} kg</b><small>${esc(shortDate(a.d))}</small></div>`).join('')}</div><small>${b.n} registro(s). Se usa el último valor de cada día.</small>`:'<p>Aún no hay registros de peso corporal. Se ingresa en cada entrenamiento (opcional).</p>';return `<section><h2>Récords</h2><label>Persona</label>${select(nameOptions(),p,'recPerson=this.value;render()')}<div class="row" style="margin-top:12px"><button class="primary" onclick="copyRecords(false,this)">Copiar texto</button>${people.length>1?`<button onclick="copyRecords(true,this)">Copiar ambos</button>`:''}</div><small>Mejor marca de cada ejercicio y variante, con la serie que la logró (carga, repeticiones y RIR) y la fecha. El 1RM real es una serie de 1 repetición registrada; el estimado se calcula con Epley a partir de otra serie. Lo que no se registró se indica como «sin registrar».</small></section><section><h3>Peso corporal</h3>${body}</section>${data.map(e=>`<section><div class="exercise-head" style="margin-bottom:4px"><h3>${esc(e.name)}</h3>${anatBtn(e.name,e.variants.length===1?e.variants[0].variant:'')}</div>${e.variants.map(v=>`${v.variant==='Sin variante'&&e.variants.length===1?'':`<span class="rec-name">${esc(v.variant)}</span>`}${v.recs.map(recLine).join('')}`).join('')}</section>`).join('')||'<section><p>Aún no hay ejercicios registrados para esta persona.</p></section>'}<section><details><summary>Ver texto para copiar</summary><div id="recText" class="report-preview">${formatOutput(txt)}</div></details></section>`}
 async function copyRecords(all,btn){let ok=await copyText(all?people.map(recordsText).join('\n\n────────────────\n\n'):recordsText(recPerson));if(btn){let t=btn.textContent;btn.textContent=ok?'¡Copiado!':'No se pudo copiar';setTimeout(()=>{btn.textContent=t},2000)}}
-function show(t){tab=t;render()}function render(){ let profile=$('profileNames');if(profile)profile.textContent=people.map(displayName).join(' · ');let rb=$('recBtn');if(rb)rb.className='pr'+(tab==='Récords'?' active':'');$('nav').innerHTML=['Entrenamiento','Próxima sesión','Historial','Progreso','Ajustes'].map(t=>`<button class="${tab===t?'active':''}" onclick="show('${t}')" aria-label="${t}">${navHTML(t)}</button>`).join('');$('app').innerHTML=(tab==='Ajustes'?'':backupBanner())+({Entrenamiento:training,'Próxima sesión':upcoming,Historial:history,Progreso:progress,Ajustes:settings,'Récords':records})[tab]();scheduleDraft()}function hasData(p){let a=draft.persons[p];return !!a&&(a.body!==''||!!a.note||a.exercises.some(x=>x.skip||!!x.note||x.rows.some(r=>r.kg!==''||r.reps!==''||r.rir!==''||r.ecc!=='')))}
+function show(t){tab=t;render();uiEnter()}function render(){ let profile=$('profileNames');if(profile)profile.textContent=people.map(displayName).join(' · ');let rb=$('recBtn');if(rb)rb.className='pr'+(tab==='Récords'?' active':'');$('nav').innerHTML=['Entrenamiento','Próxima sesión','Historial','Progreso','Ajustes'].map(t=>`<button class="${tab===t?'active':''}" onclick="show('${t}')" aria-label="${t}">${navHTML(t)}</button>`).join('');$('app').innerHTML=(tab==='Ajustes'?'':backupBanner())+({Entrenamiento:training,'Próxima sesión':upcoming,Historial:history,Progreso:progress,Ajustes:settings,'Récords':records})[tab]();scheduleDraft()}function hasData(p){let a=draft.persons[p];return !!a&&(a.body!==''||!!a.note||a.exercises.some(x=>x.skip||!!x.note||x.rows.some(r=>r.kg!==''||r.reps!==''||r.rir!==''||r.ecc!=='')))}
 const draftKey=key+'.draft',editDraftKey=key+'.draft.edit';let draftTimer=null,draftRestored=false,draftWarned=false,editBase='';
 function sessionDraftPart(){return JSON.stringify({date:draft.date,trainingWeek:draft.trainingWeek,persons:draft.persons})}
 function draftHasData(d){return !!d&&!!d.persons&&!!d.selected&&people.some(p=>{let a=d.persons[p];return a&&Array.isArray(a.exercises)&&(a.body!==''||!!a.note||a.exercises.some(x=>x.skip||!!x.note||(x.rows||[]).some(r=>r.kg!==''||r.reps!==''||r.rir!==''||r.ecc!=='')))})}
@@ -219,7 +249,7 @@ function addCustomExercise(p){let s=addState[p],name=s.name.trim();if(!name){ale
 function removeExercise(p,i){let x=draft.persons[p].exercises[i];if(exerciseHasData(x)&&!confirm('Quitar «'+x.name+'» eliminará los datos ingresados. ¿Continuar?'))return;draft.persons[p].exercises.splice(i,1);draft.persons[p].routine=0;render()}
 function renameExercise(p,i,v){v=v.trim();if(!v){render();return}let x=draft.persons[p].exercises[i],m=exerciseMeta(v);x.name=v;if(x.group==='Otro'&&m.group!=='Otro')x.group=m.group;if(!x.pattern&&m.pattern)x.pattern=m.pattern;x.variant=variants(p,v).includes(x.variant)?x.variant:variants(p,v)[0];draft.persons[p].routine=0;render()}
 function ex(p,i){return draft.persons[p].exercises[i]}function changeEx(p,i,k,v){let x=ex(p,i);if(k==='mode'){if(v===x.mode)return;if(v!=='all'&&x.rows.length>1&&!confirm('Esta modalidad conserva una sola serie y elimina las demás. ¿Continuar?'))return;x.mode=v;if(v!=='all'){let r=v==='last'?x.rows.at(-1):x.rows[0];x.rows=[v==='max'?{...blank(),kg:r.kg,reps:unloaded(x)?r.reps:''}:r]}render();return}x[k]=v;render()}function rowSet(p,i,j,k,v){ex(p,i).rows[j][k]=v}function addRow(p,i){ex(p,i).rows.push(blank());render();let box=document.getElementById('ex-'+p+'-'+i),s=box&&box.querySelectorAll('.series'),f=s&&s.length&&s[s.length-1].querySelector('input');if(f)f.focus()}function removeRow(p,i,j){let r=ex(p,i).rows[j];if(rowHasData(r)&&!confirm('¿Eliminar la serie '+(j+1)+' con sus datos?'))return;ex(p,i).rows.splice(j,1);render()}function unit(x){return x.variant==='Lastre'?'kg de lastre':x.variant==='Mancuernas'||x.variant==='Mancuerna'?'kg por mancuerna':'kg totales'}function unloaded(x){return x.name==='Dominadas'&&x.variant!=='Lastre'}function describe(x){if(x.skip)return `${x.name}: no realizado`;let title=x.name+(x.variant==='Sin variante'?'':' — '+x.variant)+(x.variant==='Elástico'?' ('+x.band+')':'');let lines=x.rows.map((r,i)=>{let a=[];if(!unloaded(x)&&num(r.kg)!==null)a.push(r.kg+' '+unit(x));if(num(r.reps)!==null)a.push(r.reps+' reps');if(num(r.rir)!==null)a.push('RIR '+r.rir);if(num(r.ecc)>0)a.push(r.ecc+' excéntricas');return (x.mode==='all'?'S'+(i+1):x.mode==='last'?'Última serie':unloaded(x)?'Máximo de repeticiones':'Carga máxima')+': '+a.join(' | ')});return title+'\n'+lines.join('\n')+(x.note?'\nObs.: '+x.note:'')}function priorText(p,e,d){let a=last(p,e,d);if(!a)return e+': sin registro previo';let s=dateLabel(a.s.date)+(isDeloadS(a.s)?' · descarga':'')+'\n'+describe(a.x);if(isDeloadS(a.s)){let n=last(p,e,d,true);if(n)s+='\nÚltima sesión normal: '+dateLabel(n.s.date)+'\n'+describe(n.x)}return s}function routineEditor(p,a){
-let presets=routines.map((r,i)=>`<button type="button" class="preset ${a.routine===i+1?'active':''}" onclick="setRoutine('${p}',${i+1})"><b>${i+1} · ${esc(names[i])}</b><br><small>${esc(r.join(' + '))}</small></button>`).join('');
+let presets=routines.map((r,i)=>presetHTML(p,a,r,i)).join('');
 return `<label>Plantillas predeterminadas</label><div class="choices">${presets}<button type="button" class="${a.routine===0?'active':''}" onclick="markCustom('${p}')">Personalizada</button></div>
 <label>Nombre de la rutina</label>${inp(a.routineName,`draft.persons.${p}.routineName=this.value;draft.persons.${p}.routine=0`,'text','placeholder="Ej.: Fuerza general A"')}
 `}
@@ -229,7 +259,7 @@ return `<div class="adder"><h3>Agregar ejercicio</h3><p class="muted">Opciones s
 <button type="button" onclick="setAddState('${p}','all',${!s.all})">${s.all?'Ocultar otras opciones':'Mostrar todos los predeterminados'}</button><hr><label>Nombre de un ejercicio nuevo</label>${inp(s.name,`addState.${p}.name=this.value`,'text','placeholder="Escribe cualquier ejercicio"')}
 <label>Zona</label>${choiceButtons(groups,s.group,`setAddState('${p}','group',__VALUE__)`)}${s.group!=='Otro'?`<label>Patrón</label>${choiceButtons(patterns,s.pattern,`setAddState('${p}','pattern',__VALUE__)`)}`:''}
 <button type="button" class="primary" onclick="addCustomExercise('${p}')">Agregar ejercicio nuevo</button></div>`}
-function training(){return `${draftRestored?`<section><p>${edit?'Se recuperaron cambios sin guardar de un registro histórico.':'Se recuperó un entrenamiento sin guardar.'}</p><button class="danger" onclick="discardDraft()">Descartar</button></section>`:''}<section><h2>${edit?'Editar':'Registrar'} entrenamiento</h2><div class="row training-fields"><div><label>Fecha</label>${inp(draft.date,'setDate(this.value)','date')}</div><div><label>Semana de entrenamiento</label>${inp(draft.trainingWeek,'draft.trainingWeek=this.value','number','min="1" step="1" onchange="render()"')}</div></div><p class="muted">${esc(dateLabel(draft.date))} · La semana puede modificarse manualmente.${edit?' Editando el registro de '+esc(displayName(editOwner()))+': la persona no puede cambiarse.':''}</p><div class="row">${people.map(p=>check(draft.selected[p],`togglePerson('${p}',this.checked)`,displayName(p),!!edit)).join('')}</div></section>
+function training(){return importCard()+`${draftRestored?`<section><p>${edit?'Se recuperaron cambios sin guardar de un registro histórico.':'Se recuperó un entrenamiento sin guardar.'}</p><button class="danger" onclick="discardDraft()">Descartar</button></section>`:''}<section><h2>${edit?'Editar':'Registrar'} entrenamiento</h2><div class="row training-fields"><div><label>Fecha</label>${inp(draft.date,'setDate(this.value)','date')}</div><div><label>Semana de entrenamiento</label>${inp(draft.trainingWeek,'draft.trainingWeek=this.value','number','min="1" step="1" onchange="render()"')}</div></div><p class="muted">${esc(dateLabel(draft.date))} · La semana puede modificarse manualmente.${edit?' Editando el registro de '+esc(displayName(editOwner()))+': la persona no puede cambiarse.':''}</p><div class="row">${people.map(p=>check(draft.selected[p],`togglePerson('${p}',this.checked)`,displayName(p),!!edit)).join('')}</div></section>
 ${people.filter(p=>draft.selected[p]).map(p=>{let a=draft.persons[p];return `<section><h2>${esc(displayName(p))}</h2>${routineEditor(p,a)}${cycleHTML(p)}${p==='P1'?check(a.football,`draft.persons.${p}.football=this.checked`,'Anoche fútbol → carga lumbar'):''}<label>Peso corporal (kg, opcional)</label>${inp(a.body,`draft.persons.${p}.body=this.value`,'number','min="0" step="any"')}${repeatUI(p)}${a.exercises.map((x,i)=>exerciseHTML(p,x,i)).join('')}${exerciseAdder(p,a)}<label>Observaciones personales</label><textarea oninput="draft.persons.${p}.note=this.value">${esc(a.note)}</textarea></section>`}).join('')}
 <section class="savebar"><button class="primary" onclick="save()">Guardar y generar texto</button> <button onclick="startNewRecord()">Nuevo registro</button></section>${output?outputHTML():''}`}
 function setDeload(p,v){let w=Number(draft.trainingWeek);if(!(w>=1)){status('Indica una semana de entrenamiento válida.');render();return}db.deloadP[p][w]=!!v;persist();render()}function setCycle(p,v){let w=Number(draft.trainingWeek);if(!(w>=1)){render();return}v=String(v).trim();if(v===''){if(w<=(db.cycleFrom||0))db.cycleP[p][w]=(w-1)%4+1;else delete db.cycleP[p][w]}else{let n=Number(v);if(!(Number.isInteger(n)&&n>=1)){status('La semana del ciclo debe ser un número entero desde 1.');render();return}db.cycleP[p][w]=n}persist();render()}function keptCycle(p,a,tw){let n=Number(a.cycleWeek),o={deload:typeof a.deload==='boolean'?a.deload:isDeload(p,tw)};o.cycleWeek=Number.isInteger(n)&&n>=1?n:undefined;return o}
@@ -343,6 +373,14 @@ if(/militar|overhead|press de hombro/.test(n))return /mancuerna/.test(v)?'ohp_db
 if(/remo|row/.test(n))return /maquina|polea/.test(nv)?'row_mach':/mancuerna/.test(v)?'row_db':'row_bar';
 if(/dominada|chin|pull.?up/.test(n))return 'chin';return null}
 function anatUni(name,variant){return /unilateral|una mano|un brazo/.test(anatNorm(name+' '+variant))}
+/* movimientos articulares principales por ejercicio: [nombre largo, corto] */
+const ANAT_MVF={dl:{hip:['Extensión de cadera','Ext. cadera'],knee:['Extensión de rodilla','Ext. rodilla'],spine:['Estabilización lumbar (isométrica)','Estab. lumbar'],ankle:['Flexión plantar','Flex. plantar'],scap:['Retracción escapular (isométrica)','Retracc. escapular'],wrist:['Agarre (flexión de dedos)','Agarre']},
+bench:{shoulder:['Aducción horizontal de hombro','Aducc. horiz. hombro'],elbow:['Extensión de codo','Ext. codo'],scap:['Estabilización escapular','Estab. escapular'],wrist:['Agarre','Agarre']},
+ohp:{shoulder:['Flexión de hombro','Flex. hombro'],elbow:['Extensión de codo','Ext. codo'],scap:['Rotación superior escapular','Rot. sup. escapular'],spine:['Estabilización del tronco','Estab. tronco']},
+row:{shoulder:['Extensión de hombro','Ext. hombro'],scap:['Retracción escapular','Retracc. escapular'],elbow:['Flexión de codo','Flex. codo'],spine:['Estabilización lumbar','Estab. lumbar'],hip:['Isometría de cadera','Isom. cadera']},
+chin:{shoulder:['Aducción de hombro','Aducc. hombro'],elbow:['Flexión de codo','Flex. codo'],scap:['Depresión escapular','Depr. escapular'],wrist:['Agarre','Agarre']}};
+function anatFamOf(k){return /^(dl|sq)/.test(k)?'dl':k==='bench'?'bench':/^ohp/.test(k)?'ohp':/^row/.test(k)?'row':'chin'}
+function anatMoves(k,n){let d=ANAT[k];if(!d)return [];let mv=ANAT_MVF[anatFamOf(k)]||{};return Object.entries(d.j).sort((a,b)=>b[1]-a[1]).slice(0,n||2).map(([j,v])=>[(mv[j]||[ANAT_J[j],ANAT_J[j]])[1],v,(mv[j]||[ANAT_J[j]])[0],j])}
 /* ===== Modelo 3D procedural (WebGL, sin librerías) ===== */
 const A3={gl:null,cv:null,raf:0,prog:null,geo:{},sex:'m',key:null,uni:false,yaw:0.55,pitch:0.12,dist:3.15,auto:true,play:true,t0:0,ph:0,focus:null,focusJ:null,drag:null};
 const V3={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,s)=>[a[0]*s,a[1]*s,a[2]*s],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
@@ -355,31 +393,39 @@ function a3Mul(a,b){let o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j
 /* geometría */
 function a3Lathe(prof,seg){let P=[],N=[],L=[],I=[],n=prof.length;for(let i=0;i<n;i++){let [y,r]=prof[i],p0=prof[Math.max(0,i-1)],p1=prof[Math.min(n-1,i+1)],dy=p1[0]-p0[0],dr=p1[1]-p0[1];for(let j=0;j<=seg;j++){let a=j/seg*Math.PI*2,c=Math.cos(a),s=Math.sin(a);P.push(r*c,y,r*s);let nn=V3.norm([dy*c,-dr,dy*s]);N.push(nn[0],nn[1],nn[2]);L.push(r*c,y,r*s)}}
 for(let i=0;i<n-1;i++)for(let j=0;j<seg;j++){let a=i*(seg+1)+j,b=a+seg+1;I.push(a,b,a+1,a+1,b,b+1)}return {P,N,L,I}}
-function a3Sphere(){let pr=[];for(let i=0;i<=18;i++){let t=i/18*Math.PI;pr.push([-Math.cos(t),Math.sin(t)])}return a3Lathe(pr,26)}
-function a3Spindle(){let pr=[];for(let i=0;i<=20;i++){let y=-1+2*i/20;pr.push([y,Math.pow(Math.max(0,1-y*y),0.62)])}return a3Lathe(pr,24)}
+function a3Sphere(){let pr=[];for(let i=0;i<=18;i++){let t=i/18*Math.PI;pr.push([-Math.cos(t),Math.sin(t)])}return a3Lathe(pr,32)}
+function a3Spindle(){let pr=[];for(let i=0;i<=28;i++){let y=-1+2*i/28;pr.push([y,Math.pow(Math.max(0,1-y*y),0.62)])}return a3Lathe(pr,30)}
 function a3Cyl(){let pr=[[-1,0],[-1,0.98],[-0.99,1],[0.99,1],[1,0.98],[1,0]];return a3Lathe(pr,28)}
 function a3Box(){let P=[],N=[],L=[],I=[],f=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];f.forEach((n,k)=>{let u=n[1]?[1,0,0]:[0,1,0],v=V3.cross(n,u),b=P.length/3;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>{let p=V3.add(n,V3.add(V3.mul(u,a),V3.mul(v,c)));P.push(...p);N.push(...n);L.push(...p)});I.push(b,b+1,b+2,b,b+2,b+3)});return {P,N,L,I}}
 function a3Upload(g){let gl=A3.gl,mk=(d,t)=>{let b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,gl.STATIC_DRAW);return b};return {p:mk(new Float32Array(g.P),gl.ARRAY_BUFFER),n:mk(new Float32Array(g.N),gl.ARRAY_BUFFER),l:mk(new Float32Array(g.L),gl.ARRAY_BUFFER),i:mk(new Uint16Array(g.I),gl.ELEMENT_ARRAY_BUFFER),c:g.I.length}}
 const A3VS=`attribute vec3 aP,aN,aL;uniform mat4 uM,uVP;uniform mat3 uN;varying vec3 vN,vW,vL;void main(){vec4 w=uM*vec4(aP,1.);vW=w.xyz;vN=uN*aN;vL=aL;gl_Position=uVP*w;}`;
-const A3FS=`precision mediump float;varying vec3 vN,vW,vL;uniform vec3 uC,uEye;uniform float uE,uF,uG,uMode,uA;
-void main(){if(uMode>.5){float r=length(vL.xz);float a=uA*pow(clamp(1.-r,0.,1.),1.6);gl_FragColor=vec4(uC*a,a);return;}
-vec3 n=normalize(vN),v=normalize(uEye-vW);if(dot(n,v)<0.)n=-n;
+const A3FS=`precision mediump float;varying vec3 vN,vW,vL;uniform vec3 uC,uEye;uniform float uE,uF,uG,uMode,uA,uRefl;
+void main(){if(uMode>.5&&uMode<1.5){float r=length(vL.xz);float a=uA*pow(clamp(1.-r,0.,1.),1.6);gl_FragColor=vec4(uC*a,a);return;}
+vec3 n=normalize(vN),v=normalize(uEye-vW);if(dot(n,v)<0.)n=-n;float fr=pow(1.-max(dot(n,v),0.),2.5);
+if(uMode>2.5){float a=uA*fr;gl_FragColor=vec4(uC*a,a);return;}
 vec3 k=normalize(vec3(.45,.85,.55)),f=normalize(vec3(-.8,.25,.35)),b=normalize(vec3(-.2,.45,-1.));
-float dk=max(dot(n,k),0.),df=max(dot(n,f),0.)*.35,hemi=.5+.5*n.y;
-float fib=1.;if(uF>.5){fib=.86+.14*sin(atan(vL.z,vL.x)*22.+vL.y*1.5);fib*=.94+.06*sin(vL.y*38.);}
-vec3 col=uC*fib;vec3 lit=col*(.20+.16*hemi+.95*dk+df*vec3(.75,.85,1.));
-float sp=pow(max(dot(n,normalize(k+v)),0.),48.)*uG;float rim=pow(1.-max(dot(n,v),0.),3.)*(.35+.65*max(dot(n,b),0.));
-lit+=vec3(1.,.93,.85)*sp+vec3(1.,.55,.3)*rim*.45+uC*uE;lit=lit/(1.+lit*.18);gl_FragColor=vec4(pow(lit,vec3(.92)),1.);}`;
+vec3 col=uC;float mus=step(.5,uF);
+if(uF>.5){float fib=.88+.12*sin(atan(vL.z,vL.x)*24.+vL.y*1.5);fib*=.95+.05*sin(vL.y*40.);col*=fib;}
+if(uF>2.5){col*=.8+.2*smoothstep(0.,.25,abs(fract(vL.y*2.2+.5)-.5)*2.);}
+float tend=0.;if(uF>1.5&&uF<2.5){tend=smoothstep(.62,.94,abs(vL.y));col=mix(col,vec3(.8,.74,.66),tend);}
+float dk=dot(n,k),wrap=mus>.5?max((dk+.35)/1.35,0.):max(dk,0.),df=max(dot(n,f),0.)*.35,hemi=.5+.5*n.y;
+vec3 lit=col*(.17+.16*hemi+.95*wrap+df*vec3(.75,.85,1.));
+lit+=mus*col*vec3(.3,.06,.03)*(1.-max(dk,0.))*(1.-tend);
+vec3 r=reflect(-v,n);vec3 env=mix(vec3(.04,.04,.05),vec3(.95,.9,.85),smoothstep(-.1,.9,r.y))+vec3(1.,.45,.15)*.3*smoothstep(.3,1.,-r.x);
+float g2=uG*(mus>.5?(.6+.4*tend):1.);lit+=env*fr*g2*.4;
+float sp=pow(max(dot(n,normalize(k+v)),0.),mus>.5?34.:70.)*g2;float rim=fr*(.35+.65*max(dot(n,b),0.));
+lit+=vec3(1.,.93,.85)*sp*.9+vec3(1.,.55,.3)*rim*.3+uC*uE*(1.-tend);lit=lit/(1.+lit*.2);
+float a=uA;if(uRefl>.5)a*=clamp(1.+vW.y*1.5,0.,1.)*.13;gl_FragColor=vec4(pow(lit,vec3(.92))*a,a);}`;
 function a3Init(cv){let gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true})||cv.getContext('experimental-webgl');if(!gl)return false;A3.gl=gl;A3.cv=cv;
 let sh=(t,s)=>{let o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
 let p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,A3VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,A3FS));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('link');A3.prog=p;
-A3.loc={};['aP','aN','aL'].forEach(a=>A3.loc[a]=gl.getAttribLocation(p,a));['uM','uVP','uN','uC','uEye','uE','uF','uG','uMode','uA'].forEach(u=>A3.loc[u]=gl.getUniformLocation(p,u));
+A3.loc={};['aP','aN','aL'].forEach(a=>A3.loc[a]=gl.getAttribLocation(p,a));['uM','uVP','uN','uC','uEye','uE','uF','uG','uMode','uA','uRefl'].forEach(u=>A3.loc[u]=gl.getUniformLocation(p,u));
 A3.geo={sph:a3Upload(a3Sphere()),spi:a3Upload(a3Spindle()),cyl:a3Upload(a3Cyl()),box:a3Upload(a3Box())};return true}
 /* cuerpo */
 function a3Body(sex){let f=sex==='f';return {f,H:f?.94:1,shW:f?.165:.195,hipW:f?.098:.088,bulk:f?.84:1,torso:f?.47:.5,upper:f?.285:.30,fore:f?.255:.27,thigh:f?.43:.45,shin:f?.41:.43,neck:f?.09:.10,waist:f?.105:.125,chest:f?.135:.16}}
 const A3MUS=[
 /* seg, id, t, [x,z], [rx,hy,rz], forma, inclinación */
-['torso','pec',.74,[.072,.098],[.078,.062,.03],'sph',-28],['torso','abs',.30,[.034,.104],[.032,.15,.022],'spi',0],['torso','abs',.27,[.098,.075],[.03,.13,.035],'spi',-12],
+['torso','pec',.74,[.072,.098],[.078,.062,.03],'sph',-28],['torso','pec',.87,[.062,.088],[.058,.034,.024],'spi',-76],['torso','abs',.30,[.034,.104],[.032,.15,.022],'spi',0,3],['torso','neck',1.08,[.03,.045],[.016,.065,.017],'spi',-24],['torso','infra',.8,[.088,-.088],[.042,.045,.02],'sph',0],['torso','abs',.27,[.098,.075],[.03,.13,.035],'spi',-12],
 ['torso','serr',.58,[.128,.05],[.024,.06,.04],'spi',-20],['torso','lat',.54,[.098,-.055],[.058,.17,.035],'spi',-16],['torso','erector',.30,[.03,-.088],[.024,.19,.03],'spi',0],
 ['torso','trapM',.79,[.052,-.088],[.06,.075,.024],'sph',10],['torso','trapU',.95,[.062,-.035],[.075,.03,.042],'spi',72],
 ['uarm','deltA',.12,[.0,.035],[.04,.075,.032],'spi',0],['uarm','deltL',.12,[.034,.0],[.034,.08,.04],'spi',0],['uarm','deltP',.12,[.0,-.034],[.04,.075,.032],'spi',0],
@@ -387,11 +433,11 @@ const A3MUS=[
 ['farm','brach',.22,[.018,.018],[.03,.1,.03],'spi',0],['farm','fore',.38,[-.01,-.008],[.034,.14,.03],'spi',0],
 ['pelvis','glute',-.06,[.075,-.07],[.078,.09,.062],'sph',8],
 ['thigh','quad',.46,[.0,.046],[.06,.2,.052],'spi',0],['thigh','quad',.52,[.042,.018],[.045,.18,.045],'spi',0],['thigh','ham',.5,[-.005,-.046],[.052,.2,.048],'spi',0],['thigh','add',.3,[-.042,.005],[.042,.15,.045],'spi',6],
-['shin','calf',.3,[.0,-.042],[.05,.13,.048],'spi',0]];
+['shin','calf',.28,[.022,-.04],[.038,.115,.042],'spi',0],['shin','calf',.26,[-.024,-.036],[.038,.105,.042],'spi',0],['shin','tib',.38,[.026,.034],[.022,.14,.021],'spi',0],['thigh','quad',.8,[-.032,.034],[.042,.075,.04],'sph',0],['farm','fore',.4,[.024,-.02],[.026,.13,.024],'spi',0]];
 function a3Frame(o,y,z){y=V3.norm(y);z=V3.sub(z,V3.mul(y,V3.dot(z,y)));if(V3.len(z)<1e-4)z=Math.abs(y[1])<.9?[0,1,0]:[0,0,1];z=V3.norm(V3.sub(z,V3.mul(y,V3.dot(z,y))));let x=V3.cross(y,z);return {o,x,y,z}}
 function a3Dir(fl,ab,side){/* segmento hacia abajo: fl adelante (+), ab separación lateral */let c=Math.cos(fl*D2R),s=Math.sin(fl*D2R),d=[0,-c,s],ca=Math.cos(ab*D2R),sa=Math.sin(ab*D2R);return [d[0]*ca-d[1]*sa*side,d[0]*sa*side+d[1]*ca,d[2]]}
 function a3Ik(S,T,a,b,pole){let d=V3.sub(T,S),L=Math.min(V3.len(d),a+b-1e-3),u=V3.norm(d),ca=(a*a+L*L-b*b)/(2*a*L),sa=Math.sqrt(Math.max(0,1-ca*ca));let p=V3.sub(pole,V3.mul(u,V3.dot(pole,u)));p=V3.len(p)<1e-4?[0,0,1]:V3.norm(p);return V3.add(S,V3.add(V3.mul(u,a*ca),V3.mul(p,a*sa)))}
-function a3Build(){const B=a3Body(A3.sex),H=B.H,d=ANAT[A3.key]||ANAT.dl_bar,anim=d.anim,uni=A3.uni,e=.5-.5*Math.cos(A3.ph*Math.PI*2),M=(a,b)=>a+(b-a)*e;
+function a3Build(){const B=a3Body(A3.sex),H=B.H,d=ANAT[A3.key]||ANAT.dl_bar,anim=d.anim,uni=A3.uni,e=a3Ease(anim,A3.ph),M=(a,b)=>a+(b-a)*e;
 const P=V3.add,S=V3.mul,ua=B.upper*H,fa=B.fore*H,reach=ua+fa;
 let pt=0,sp=0,th=0,shn=0,ab=10,ar=e,mode='stand',L2=null,R2=null;
 if(anim==='dl'){pt=M(58,0);sp=M(52,0);th=M(62,0);shn=M(22,0)}
@@ -460,12 +506,12 @@ else add('sph',P(hd,P(S(tf.y,.045*H),S(tf.z,-.012))),tf.y,tf.z,[.087*H,.08*H,.09
 if(B.f){[1,-1].forEach(s=>add('sph',pt3(tf,.7,TL,.068,.112,s),tf.y,tf.z,[.058*H,.052*H,.048*H],col.top,{gl:.55}))}
 /* músculos */
 const m=d.m||{},mx=Math.max(1,...Object.values(m)),jv=A3.view==='j';
-A3MUS.forEach(([sg,id,t,[x,z],[rx,hy,rz],g,tilt])=>{[1,-1].forEach(s=>{let f,L,o,xs;const wide=['pec','lat','serr','trapU'].includes(id)?B.shW/.195:1;
+A3MUS.forEach(([sg,id,t,[x,z],[rx,hy,rz],g,tilt,ft])=>{[1,-1].forEach(s=>{let f,L,o,xs;const wide=['pec','lat','serr','trapU'].includes(id)?B.shW/.195:1;
  if(sg==='torso'){f=tf;L=TL;o=pt3(f,t,L,x*wide,z,s)}else if(sg==='pelvis'){f=pf;o=pt3(f,t,1,x*(B.hipW/.088)*.9,z,s)}else{let l=lim[sg==='uarm'?'uarm'+(s>0?'L':'R'):sg==='farm'?'farm'+(s>0?'L':'R'):sg==='thigh'?'thigh'+(s>0?'L':'R'):'shin'+(s>0?'L':'R')];f=l.f;L=l.L;o=pt3(f,t,L,x,z,1)}
  let xa=(sg==='torso'||sg==='pelvis')?S(f.x,s):f.x,ya=f.y,a=(tilt||0)*D2R;let x2=V3.add(S(xa,Math.cos(a)),S(ya,Math.sin(a))),y2=V3.add(S(xa,-Math.sin(a)),S(ya,Math.cos(a)));
  let pc=m[id]||0,tt2=pc/mx,c=jv?col.idle:a3Heat(tt2,col),em=jv?0:(pc?.45*tt2*tt2:0);if(A3.focus===id){let pl=.5+.5*Math.sin(performance.now()/180);em+=.35*pl;c=V3.lerp(c,[1,.95,.9],.25*pl)}
  else if(A3.focus&&!jv){c=V3.lerp(c,col.idle,.55);em*=.3}
- let fl=a3Frame(o,y2,f.z);fl.x=x2;O.push({g,f:fl,s:[rx*bx*H,hy*H,rz*bx*H],c,e:em,fib:1,gl:.55})})});
+ let fl=a3Frame(o,y2,f.z);fl.x=x2;const bb=(sg==='torso'||sg==='pelvis')?1.12:1.08;O.push({g,f:fl,s:[rx*bx*H*bb,hy*H*1.04,rz*bx*H*bb],c,e:em,fib:ft||(g==='spi'?2:1),gl:.6,glow:jv?0:(A3.focus===id?1:(A3.focus?0:tt2))})})});
 /* articulaciones */
 const jm=d.j||{},jx=Math.max(1,...Object.values(jm)),JW=[];
 const jp={hip:[TR(LL.hip),TR(LR.hip)],knee:[TR(LL.knee),TR(LR.knee)],ankle:[TR(LL.ankle),TR(LR.ankle)],shoulder:[TR(AL.S),TR(AR.S)],elbow:[TR(AL.E),TR(AR.E)],wrist:[TR(AL.W),TR(AR.W)],
@@ -492,7 +538,8 @@ if(mode==='seat'){add('box',[0,.42,-.02],[0,1,0],[0,0,1],[.18,.035,.2],col.pad,{
  (uni?[hw[1]]:hw).forEach(h=>{between('cyl',P(h,[0,-.05,0]),P(h,[0,.05,0]),.016,steel,ex2);between('cyl',h,[h[0]*.4,1.05,cz-.06],.006,steel,ex2)})}
 let tgtY=mode==='hang'?1.45*H:mode==='bench'?.62:mode==='seat'?.78:mode==='rowdb'?.72:.92*H;
 return {O,JW,tgtY,mode}}
-function a3Colors(){return {base:[.2,.19,.2],bone:[.86,.8,.71],head:[.27,.25,.26],hair:[.12,.11,.12],top:[.24,.22,.25],idle:[.36,.17,.16],steel:[.72,.74,.78],plate:[.09,.09,.1],frame:[.16,.17,.19],pad:[.07,.07,.08],strap:[.55,.25,.08]}}
+function a3Ease(anim,t){const sm=x=>x*x*(3-2*x);if(['sq','sqb'].includes(anim))return t<.05?0:t<.53?sm((t-.05)/.48):t<.63?1:t<.93?1-sm((t-.63)/.3):0;return t<.05?0:t<.35?sm((t-.05)/.3):t<.47?1:t<.95?1-sm((t-.47)/.48):0}
+function a3Colors(){return {base:[.23,.13,.12],bone:[.86,.8,.71],head:[.27,.25,.26],hair:[.12,.11,.12],top:[.24,.22,.25],idle:[.43,.19,.17],steel:[.72,.74,.78],plate:[.09,.09,.1],frame:[.16,.17,.19],pad:[.07,.07,.08],strap:[.55,.25,.08]}}
 function a3Heat(t,c){if(t<=0)return c.idle;let lo=[.62,.2,.1],mid=[1,.36,.08],hi=[1,.66,.2];return t<.3?V3.lerp(c.idle,lo,t/.3):t<.7?V3.lerp(lo,mid,(t-.3)/.4):V3.lerp(mid,hi,(t-.7)/.3)}
 function a3Draw(){const gl=A3.gl,cv=A3.cv;if(!gl)return;let dpr=Math.min(window.devicePixelRatio||1,2.5),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(!w||!h)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
 gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -504,15 +551,16 @@ const bind=g=>{gl.bindBuffer(gl.ARRAY_BUFFER,g.p);gl.enableVertexAttribArray(L.a
  gl.bindBuffer(gl.ARRAY_BUFFER,g.l);gl.enableVertexAttribArray(L.aL);gl.vertexAttribPointer(L.aL,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,g.i)};
 const draw=(g,f,s,c,o)=>{o=o||{};let M=new Float32Array([f.x[0]*s[0],f.x[1]*s[0],f.x[2]*s[0],0,f.y[0]*s[1],f.y[1]*s[1],f.y[2]*s[1],0,f.z[0]*s[2],f.z[1]*s[2],f.z[2]*s[2],0,f.o[0],f.o[1],f.o[2],1]);
  let N=new Float32Array([f.x[0]/s[0],f.x[1]/s[0],f.x[2]/s[0],f.y[0]/s[1],f.y[1]/s[1],f.y[2]/s[1],f.z[0]/s[2],f.z[1]/s[2],f.z[2]/s[2]]);
- gl.uniformMatrix4fv(L.uM,false,M);gl.uniformMatrix3fv(L.uN,false,N);gl.uniform3fv(L.uC,c);gl.uniform1f(L.uE,o.e||0);gl.uniform1f(L.uF,o.fib||0);gl.uniform1f(L.uG,o.gl==null?.4:o.gl);gl.uniform1f(L.uMode,o.mode||0);gl.uniform1f(L.uA,o.a==null?1:o.a);
+ if(o.refl){[1,5,9,13].forEach(i=>M[i]=-M[i]);[1,4,7].forEach(i=>N[i]=-N[i])}gl.uniform1f(L.uRefl,o.refl?1:0);gl.uniformMatrix4fv(L.uM,false,M);gl.uniformMatrix3fv(L.uN,false,N);gl.uniform3fv(L.uC,c);gl.uniform1f(L.uE,o.e||0);gl.uniform1f(L.uF,o.fib||0);gl.uniform1f(L.uG,o.gl==null?.4:o.gl);gl.uniform1f(L.uMode,o.mode||0);gl.uniform1f(L.uA,o.a==null?1:o.a);
  let G=A3.geo[g];if(A3.bound!==G){bind(G);A3.bound=G}gl.drawElements(gl.TRIANGLES,G.c,gl.UNSIGNED_SHORT,0)};
 A3.bound=null;const up={o:[0,0,0],x:[1,0,0],y:[0,1,0],z:[0,0,1]};
 gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);
 draw('cyl',{...up,o:[0,.0,.1]},[1.25,.001,1.25],[.16,.17,.19],{mode:1,a:.9});draw('cyl',{...up,o:[0,.001,.1]},[.55,.001,.45],[0,0,0],{mode:1,a:.55});
-gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
+gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);sc.O.forEach(o=>draw(o.g,o.f,o.s,o.c,Object.assign({},o,{refl:1})));gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.BLEND);
 sc.O.forEach(o=>draw(o.g,o.f,o.s,o.c,o));
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.depthFunc(gl.LEQUAL);sc.O.forEach(o=>{if(o.glow>.08)draw(o.g,o.f,o.s.map(v=>v*1.09),[1,.45,.12],{mode:3,a:.55*o.glow})});gl.depthMask(true);gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);
 if(sc.JW.length){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthFunc(gl.ALWAYS);gl.depthMask(false);let jv=A3.view==='j';
- sc.JW.forEach(j=>{if(!j.v&&!jv)return;let r=(jv?.03:.02)+(jv?.06:.03)*j.v,a=jv?(j.v?.35+.65*j.v:.12):.25*j.v;if(A3.focusJ===j.id){a=Math.min(1,a+.3+.2*Math.sin(performance.now()/180))}
+ sc.JW.forEach(j=>{if(!jv)return;let r=(jv?.03:.02)+(jv?.06:.03)*j.v,a=jv?(j.v?.35+.65*j.v:.12):.25*j.v;if(A3.focusJ===j.id){a=Math.min(1,a+.3+.2*Math.sin(performance.now()/180))}
   draw('sph',{...up,o:j.o},[r,r,r],j.v?[1,.62,.12]:[.6,.6,.65],{mode:2,a});draw('sph',{...up,o:j.o},[r*.45,r*.45,r*.45],[1,.92,.7],{mode:2,a:a*.9})});
  gl.depthFunc(gl.LESS);gl.depthMask(true);gl.disable(gl.BLEND)}}
 function a3Loop(t){if(!A3.cv||!document.body.contains(A3.cv)){A3.raf=0;return}let dt=Math.min(.05,(t-(A3.t0||t))/1000);A3.t0=t;if(A3.play)A3.ph=(A3.ph+dt/3.6)%1;if(A3.auto&&!A3.drag)A3.yaw+=dt*.22;try{a3Draw()}catch(e){console.error(e);A3.raf=0;return}A3.raf=requestAnimationFrame(a3Loop)}
@@ -544,7 +592,7 @@ function anatSet(k){anatCtx.key=k;A3.key=k;A3.focus=null;A3.focusJ=null;A3.ph=0;
 function anatSex(s){A3.sex=s;anatRender(false)}function anatView(v){A3.view=v;A3.focus=null;A3.focusJ=null;anatRender(false)}
 function anatFocus(id,j){if(j){A3.focusJ=A3.focusJ===id?null:id;A3.focus=null;if(A3.view!=='j')A3.view='j'}else{A3.focus=A3.focus===id?null:id;A3.focusJ=null;if(A3.view!=='m')A3.view='m'}anatRender(false)}
 function anatToggle(w){if(w==='play')A3.play=!A3.play;else A3.auto=!A3.auto;a3SyncBtns()}
-function anatBars(obj,names,j){let e=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]),mx=e.length?e[0][1]:1,f=j?A3.focusJ:A3.focus;return e.map(([k,v],i)=>`<button type="button" class="mrow${f===k?' sel':''}${j?' j':''}" onclick="anatFocus('${k}',${j?1:0})"><span class="mname"><i class="rank">${i+1}</i>${esc(names[k]||k)}</span><b class="mpct">${v}<small>%</small></b><span class="mbar"><span style="width:${Math.max(4,v/mx*100)}%"></span></span></button>`).join('')}
+function anatBars(obj,names,j){let e=Object.entries(obj||{}).sort((a,b)=>b[1]-a[1]),mx=e.length?e[0][1]:1,f=j?A3.focusJ:A3.focus;return e.map(([k,v],i)=>`<button type="button" class="mrow${f===k?' sel':''}${j?' j':''}" onclick="anatFocus('${k}',${j?1:0})"><span class="mname"><i class="rank">${i+1}</i><span>${esc(names[k]||k)}${j&&(ANAT_MVF[anatFamOf(anatCtx.key)]||{})[k]?`<small class="msub">${esc(ANAT_MVF[anatFamOf(anatCtx.key)][k][0])}</small>`:''}</span></span><b class="mpct">${v}<small>%</small></b><span class="mbar"><span style="width:${Math.max(4,v/mx*100)}%"></span></span></button>`).join('')}
 function anatRender(first){let box=document.getElementById('anatBody');if(!box)return;let k=anatCtx.key,d=k?ANAT[k]:null,fam=ANAT_FAM.find(f=>f[2].some(v=>v[0]===k));
 let ctx=anatCtx.name?`<p class="sheet-ctx">Desde tu registro: <b>${esc(anatCtx.name)}</b>${anatCtx.variant&&anatCtx.variant!=='Sin variante'?' · '+esc(anatCtx.variant):''}</p>`:'';
 let famChips=`<div class="chips scroll">${ANAT_FAM.map(f=>`<button type="button" class="${fam&&fam[0]===f[0]?'active':''}" onclick="anatSet('${f[2][0][0]}')">${esc(f[1])}</button>`).join('')}</div>`;
@@ -570,4 +618,11 @@ document.getElementById('anatLists').innerHTML=`<section class="glass"><div clas
 const NAVI={'Entrenamiento':['Registrar','<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8.5v7M8.5 12h7"/>'],'Próxima sesión':['Próxima','<rect x="4" y="5.5" width="16" height="14" rx="3.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M10 14.8h5m-1.8-1.8 1.8 1.8-1.8 1.8"/>'],
 'Historial':['Historial','<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>'],'Progreso':['Progreso','<path d="M4 19h16M6.5 15l4-4.5 3 3L18.5 7"/>'],'Ajustes':['Ajustes','<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>']};
 function navHTML(t){let n=NAVI[t]||[t,''];return `<svg viewBox="0 0 24 24" aria-hidden="true">${n[1]}</svg><span>${n[0]}</span>`}
+function presetHTML(p,a,r,i){let blk=e=>{let lx=last(p,e,draft&&draft.date),v=lx?lx.x.variant:variants(p,e)[0],k=anatKey(e,v),mv=k?anatMoves(k,2):[];
+ return `<span class="pblk"><b>${esc(e)}</b><small>${mv.length?mv.map(m=>`<span class="mv">${esc(m[0])}<i>${m[1]}%</i></span>`).join(''):'<span class="mv">Sin datos</span>'}</small></span>`};
+ return `<button type="button" class="preset ${a.routine===i+1?'active':''}" onclick="setRoutine('${p}',${i+1})" aria-label="Plantilla ${i+1}: ${esc(r.join(' más '))}"><span class="pnum">${i+1}</span><span class="prow">${blk(r[0])}<span class="pplus">+</span>${blk(r[1])}</span></button>`}
+function importCard(){if(db.sessions.length)return '';return `<section class="import"><div class="imp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg></div><h2>Carga tu historial</h2>
+<p>Esta página guarda sus datos aparte de la app del ícono. Para ver aquí tus entrenamientos anteriores, elige el respaldo que exportaste desde la app (Ajustes → Exportar respaldo JSON).</p>
+<label class="filebtn">Elegir respaldo (.json)<input type="file" accept=".json,application/json" onchange="restore(this.files[0])"></label><small>Tus datos no salen del teléfono: el archivo se lee solo en esta página.</small></section>`}
+let uiEnterT=0;function uiEnter(){let a=document.getElementById('app');if(!a)return;a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter');clearTimeout(uiEnterT);uiEnterT=setTimeout(()=>a.classList.remove('enter'),900)}
 migrateData();restoreDraft();render();</script></html>
