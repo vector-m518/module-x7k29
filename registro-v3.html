@@ -202,6 +202,31 @@ body:has(.focus4) .srch4,html.lock .srch-res{display:none!important}
 .srch-res mark{background:transparent;color:#ff8b53}
 .srch-none{margin:10px;color:#adb4bf}
 .srch-hit{outline:2px solid #ff8b53;outline-offset:3px;border-radius:14px;transition:outline-color .6s}
+
+/* dictado */
+#app .dict-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 0}
+#app .dict-btn svg,.dict-mic svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#app .dict-all{margin:4px 0 12px}
+.dict-sheet h2{margin:2px 0 0}
+.dict-eb{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-hi,#ff8b53)}
+.dict-x{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:22px;line-height:1}
+.dict-mic{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0}
+.dict-mic.on{background:var(--grad,#ff621e);color:#fff;border-color:transparent}
+.dict-sheet textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;margin:6px 0}
+.dict-help,.dict-priv{display:block;margin:4px 2px;color:#adb4bf;font-size:12.5px;line-height:1.4}
+.dict-priv{color:#8d949e;font-size:11.5px}
+.dict-prev{margin:12px 0}
+.dict-g{padding:12px 14px;margin:0 0 10px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid #2e3036}
+.dict-g>b{display:block;font-size:15px}
+.dict-g>small{display:block;color:#ffc77a;font-size:12.5px;margin-top:2px}
+.dict-grid{display:grid;grid-template-columns:auto 1fr 1fr 1.25fr;column-gap:10px;row-gap:6px;margin-top:8px;font-variant-numeric:tabular-nums;font-size:15px;align-items:baseline}
+.dict-grid i{font-style:normal;color:#9aa2ad;font-size:12px}
+.dict-s{color:#ff8b53;font-weight:700}
+.dict-e{color:#6d747e}
+.dict-over{grid-column:1/-1;font-style:normal;font-size:12px;color:#ff9a7a;margin-top:-4px}
+.dict-warn{color:#ffc77a;font-size:13.5px;margin:6px 2px}
+.dict-acts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.dict-acts button{width:100%}
 /*SRCH-CSS-END*/
 </style><main><header><div class="hd"><h1><span class="eb">Registro de</span><span class="wm">Fuerza</span></h1><span id="profileNames">Persona 1 · Persona 2</span><small>Entrenamiento, historial y progresión</small></div><div class="hbtns"><button type="button" id="recBtn" class="pr" onclick="show('Récords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Récords</button><button type="button" class="anat-btn" onclick="openAnat()" aria-label="Explorar anatomía de los ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M6 8.2c2 .9 4 1.3 6 1.3s4-.4 6-1.3M12 9.6v5.2M12 14.8l-3 6.4M12 14.8l3 6.4M8.6 12.2 6 8.2M15.4 12.2 18 8.2"/></svg><span>Anatomía</span></button></div></header><nav id="nav"></nav><div id="status" role="status"></div><div id="app"><section><h2>Abre la aplicación en Safari</h2><p>Si no aparecen los controles, este visor no está ejecutando el contenido interactivo. Abre la dirección web en Safari o Chrome.</p></section></div></main><script>
 'use strict';
@@ -888,5 +913,166 @@ function mount(){if(document.getElementById('srch4'))return;let nav=document.get
  document.addEventListener('pointerdown',e=>{if(box.hidden)return;if(bar.contains(e.target)||box.contains(e.target))return;close(false)},true);
  addEventListener('resize',place);addEventListener('scroll',()=>{if(!box.hidden)place()},{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',place)}
 mount();
+})();
+
+/* ===== dictado: intérprete en español (solo en el teléfono) ===== */
+var dictParse=(function(){
+'use strict';
+const fold=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const U={cero:0,uno:1,un:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintiuna:21,veintiun:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
+const T={treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90};
+const H={cien:100,ciento:100,doscientos:200,doscientas:200,trescientos:300,trescientas:300,cuatrocientos:400,quinientos:500};
+const ORD={primera:1,primer:1,primero:1,segunda:2,segundo:2,tercera:3,tercer:3,tercero:3,cuarta:4,cuarto:4,quinta:5,quinto:5,sexta:6,sexto:6,septima:7,septimo:7,octava:8,octavo:8,novena:9,noveno:9,decima:10,decimo:10};
+const UNITW=/^(kg|kgs|kilo|kilos|kilogramo|kilogramos|k|rep|reps|repe|repes|repeticion|repeticiones|excentrica|excentricas|serie|series)$/;
+/* palabras de números -> cifras */
+function words2num(txt){let w=txt.split(/\s+/),out=[];
+ for(let i=0;i<w.length;i++){let t=w[i];
+  if(!(t in U)&&!(t in T)&&!(t in H)&&!/^\d+([.,]\d+)?$/.test(t)){out.push(t);continue}
+  if((t==='un'||t==='una')&&!(w[i+1]&&(UNITW.test(w[i+1])||w[i+1]==='y'))){out.push(t);continue}
+  let v=0,j=i,used=false;
+  const take=()=>{let a=w[j];if(a in H){v+=H[a];j++;used=true;return true}if(a in T){v+=T[a];j++;used=true;if(w[j]==='y'&&(w[j+1] in U)&&U[w[j+1]]<10){v+=U[w[j+1]];j+=2}return true}if(a in U){v+=U[a];j++;used=true;return true}return false};
+  if(/^\d+([.,]\d+)?$/.test(t)){v=parseFloat(t.replace(',','.'));j=i+1;used=true}
+  else{if(w[j] in H){take();if(w[j] in T||w[j] in U)take()}else take()}
+  /* decimales: "coma cinco", "punto cinco", "y medio" */
+  if((w[j]==='coma'||w[j]==='punto')&&w[j+1]!=null){let d=w[j+1];let dv=/^\d+$/.test(d)?d:(d in U&&U[d]<10?String(U[d]):(d in T?String(T[d]/10):null));if(dv!=null){v=parseFloat(v+'.'+dv);j+=2}}
+  if(w[j]==='y'&&(w[j+1]==='medio'||w[j+1]==='media')){v+=0.5;j+=2}
+  if(w[j]==='y'&&w[j+1]==='cuarto'){v+=0.25;j+=2}
+  out.push(String(v));i=j-1}
+ return out.join(' ')}
+function norm(txt){let s=fold(txt).replace(/(\d),(\d)/g,'$1.$2').replace(/(\d)\s*x\s*(\d)/g,'$1 x $2').replace(/(\d)(kg|kilos?|k|reps?)\b/g,'$1 $2')
+ .replace(/[¿?¡!"“”(),:]/g,' ').replace(/\br\s*i\s*r\b/g,'rir').replace(/\berre i erre\b/g,'rir').replace(/\bs\s*(\d+)\b/g,' serie $1 ');
+ s=s.replace(/\s+/g,' ').trim();s=s.split(/([;\n]|\.(?!\d))/).map(p=>/^[;\n.]$/.test(p)?' ; ':words2num(p.trim())).join(' ');
+ for(let k in ORD)s=s.replace(new RegExp('\\b'+k+'\\s+serie\\b','g'),' ; serie '+ORD[k]+' ');
+ s=s.replace(/\b(luego|despues|y luego|y despues|otra serie|siguiente serie)\b/g,' ; ');
+ return s.replace(/\s+/g,' ').trim()}
+const stem=w=>w.replace(/(es|s)$/,'');
+const ALIAS=[['pm','Peso muerto'],['muerto','Peso muerto'],['sentadilla','Sentadillas'],['banca','Press banca'],['press de banca','Press banca'],['militar','Press militar'],['press militar','Press militar'],['dominada','Dominadas'],['jalon','Dominadas']];
+/* busca ejercicios nombrados en el texto: [{i,len,name}] */
+function findExercises(s,names){let hits=[],cand=names.map(n=>[fold(n),n]).concat(ALIAS.filter(a=>names.includes(a[1])).map(a=>[a[0],a[1]]));cand.sort((a,b)=>b[0].length-a[0].length);
+ let taken=new Array(s.length).fill(false);
+ cand.forEach(([f,n])=>{let re=new RegExp('\\b'+f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(es|s)?\\b','g'),m;while((m=re.exec(s))){let a=m.index,b=a+m[0].length;if(taken.slice(a,b).some(Boolean))continue;for(let k=a;k<b;k++)taken[k]=true;hits.push({i:a,len:m[0].length,name:n})}});
+ return hits.sort((a,b)=>a.i-b.i)}
+/* elige la variante que mejor calza con el texto */
+function pickVariant(s,vs){let words=new Set(s.split(/[\s,;]+/).map(stem)),hasNo=/\bno colgad/.test(s),best=null,bs=0,ba=99;
+ vs.forEach(v=>{if(/sin variante/i.test(v))return;let f=fold(v),ws=f.split(/[\s·]+/).filter(x=>x&&x!=='no'&&x!=='de'),pres=ws.filter(x=>words.has(stem(x))).length,abs=ws.length-pres;
+  let vNo=/no colgad/.test(f);if(/colgad/.test(f)&&vNo!==hasNo){pres-=vNo?1:0.5;if(!vNo&&hasNo)pres-=1}
+  if(pres>bs||(pres===bs&&pres>0&&abs<ba)){best=v;bs=pres;ba=abs}});
+ return bs>0?best:null}
+/* series de un trozo de texto */
+function parseSets(s,loaded){let rows=[],cur=null,explicit=null,notes=[];
+ const fresh=()=>({kg:'',reps:'',rir:'',ecc:'',n:1});
+ let nextPos=null;const push=()=>{if(cur&&(cur.kg!==''||cur.reps!==''||cur.rir!==''||cur.ecc!=='')){let n=cur.n||1;delete cur.n;let at=cur.at;delete cur.at;if(at!=null)nextPos=at;for(let k=0;k<n;k++){let r={...cur};if(nextPos!=null){r.pos=nextPos;nextPos++}rows.push(r)}}else if(cur&&cur.at!=null){nextPos=cur.at}cur=null};
+ const need=()=>{if(!cur)cur=fresh()};
+ const set=(k,v)=>{need();if(cur[k]!==''){push();need()}cur[k]=v};
+ s.split(' ; ').forEach(chunk=>{chunk=chunk.trim();if(!chunk)return;push();
+  let toks=chunk.split(/\s+/),i=0,hasKgWord=/\b\d+(\.\d+)?\s(kg|kgs|kilo|kilos|kilogramos?|k)\b/.test(chunk)||/\bcon \d/.test(chunk);
+  const n=t=>/^\d+(\.\d+)?$/.test(t||'');
+  while(i<toks.length){let t=toks[i],a=toks[i+1],b=toks[i+2];
+   if(t==='serie'&&n(a)){push();need();cur.at=parseInt(a);i+=2;continue}
+   if(/^(igual|mismo|misma|repito|repetir)$/.test(t)&&(rows.length||cur)){push();if(rows.length){let r={...rows[rows.length-1]};delete r.pos;cur={...r,n:1};push()}i++;continue}
+   if(n(t)&&/^series?$/.test(a||'')){need();cur.n=parseInt(t);i+=2;if(toks[i]==='de')i++;if(n(toks[i])&&!/^(kg|kgs|kilo|kilos|k)$/.test(toks[i+1]||'')){set('reps',toks[i]);i++;if(/^(rep|reps|repe|repes|repeticion|repeticiones)$/.test(toks[i]||''))i++}continue}
+   if(t==='no'&&/^(estoy|se|seguro|segura)$/.test(a||'')){set('rir','?');i+=a==='estoy'?3:2;continue}
+   if(t==='rir'&&/^(no|\?)$/.test(a||'')){set('rir','?');i+=2;while(/^(se|estoy|seguro|segura)$/.test(toks[i]||''))i++;continue}
+   if(t==='rir'||t==='reserva'){let k=i+1;if(toks[k]==='de'||toks[k]==='en')k++;if(n(toks[k])){set('rir',String(parseInt(toks[k])));i=k+1;continue}i++;continue}
+   if(t==='al'&&a==='fallo'){set('rir','0');i+=2;continue}
+   if(n(t)&&(a==='en'||a==='de')&&/^(reserva|recamara)$/.test(b||'')){set('rir',String(parseInt(t)));i+=3;continue}
+   if(n(t)&&/^(excentrica|excentricas|negativa|negativas)$/.test(a||'')){set('ecc',String(parseInt(t)));i+=2;continue}
+   if(n(t)&&/^(kg|kgs|kilo|kilos|kilogramo|kilogramos|k)$/.test(a||'')){set('kg',t);i+=2;continue}
+   if(t==='con'&&n(a)){set('kg',a);i+=2;if(/^(kg|kgs|kilo|kilos|k)$/.test(toks[i]||''))i++;continue}
+   if(n(t)&&/^(rep|reps|repe|repes|repeticion|repeticiones|veces)$/.test(a||'')){set('reps',String(parseInt(t)));i+=2;continue}
+   if(n(t)&&(a==='por'||a==='x')&&n(b)){
+    let A=parseFloat(t);if(!loaded||(hasKgWord&&A<=10&&Number.isInteger(A))){need();if(cur.reps!==''||cur.n>1){push();need()}cur.n=parseInt(t);cur.reps=String(parseInt(b))}
+    else{set('kg',t);cur.reps=String(parseInt(b))}
+    i+=3;if(/^(rep|reps|repe|repes|repeticion|repeticiones|veces)$/.test(toks[i]||''))i++;continue}
+   if((t==='por'||t==='x')&&n(a)){set('reps',String(parseInt(a)));i+=2;if(/^(rep|reps|repeticion|repeticiones|veces)$/.test(toks[i]||''))i++;continue}
+   if(n(t)){need();let order=loaded?['kg','reps','rir']:['reps','rir'];let k=order.find(k=>cur[k]==='');if(!k){push();need();k=order[0]}cur[k]=k==='kg'?t:String(parseInt(t));i++;continue}
+   i++}
+  push()});
+ return rows}
+/* ctx: {names:[...], variantsOf(name), loaded(name,variant), only: nombre fijo o null} */
+function parse(text,ctx){let s=norm(text),out=[],warn=[];if(!s)return {groups:[],warn};
+ if(ctx.only){let v=pickVariant(s,ctx.variantsOf(ctx.only)||[]);let rows=parseSets(s,ctx.loaded(ctx.only,v));out.push({name:ctx.only,variant:v,rows});}
+ else{let hits=findExercises(s,ctx.names);if(!hits.length){warn.push('Nombra el ejercicio antes de sus series, por ejemplo «peso muerto 100 kilos por 5».');return {groups:[],warn}}
+  if(hits[0].i>0&&/\d/.test(s.slice(0,hits[0].i)))warn.push('Lo dicho antes de «'+hits[0].name+'» no tiene ejercicio y no se usará.');
+  hits.forEach((h,k)=>{let seg=s.slice(h.i+h.len,k+1<hits.length?hits[k+1].i:s.length),v=pickVariant(seg,ctx.variantsOf(h.name)||[]);let rows=parseSets(seg,ctx.loaded(h.name,v));
+   let g=out.find(g=>g.name===h.name);if(g){g.rows=g.rows.concat(rows);if(v)g.variant=v}else out.push({name:h.name,variant:v,rows})})}
+ out.forEach(g=>{g.rows=g.rows.filter(r=>r.kg!==''||r.reps!==''||r.rir!==''||r.ecc!=='');if(!g.rows.length&&!g.variant)warn.push('No encontré series para '+g.name+'.')});
+ return {groups:out.filter(g=>g.rows.length||g.variant),warn}}
+return {parse,norm,words2num,pickVariant};
+})();
+if(typeof module!=='undefined')module.exports=dictParse;
+
+/* ===== dictado: botones, hoja y aplicación ===== */
+(function(){
+'use strict';
+const E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const has=r=>!!r&&(r.kg!==''||r.reps!==''||r.rir!==''||(r.ecc!==''&&r.ecc!=null));
+let st=null,rec=null;
+
+function ctxFor(p,i){let only=i==null?null:ex(p,i).name;
+ return {only,names:allExerciseNames(),variantsOf:e=>{try{return variants(p,e)||[]}catch(_){return []}},
+  loaded:(e,v)=>{let a=draft.persons[p],cur=i!=null&&e===only?ex(p,i):a.exercises.find(x=>x.name===e);let vv=v||(cur&&cur.variant)||((variants(p,e)||[])[0]);return !unloaded({name:e,variant:vv})}}}
+function plan(p,i,g){let a=draft.persons[p],idx=i!=null?i:a.exercises.findIndex(x=>x.name===g.name),x=idx>=0?a.exercises[idx]:null;
+ let rows=x?x.rows:[],mode=x?x.mode:'all',slots=[],note='';
+ if(mode!=='all'&&g.rows.length){let r=g.rows[g.rows.length-1];slots.push({pos:1,row:r,over:has(rows[0])});if(g.rows.length>1)note='Este ejercicio guarda una sola serie: se usa la última que dictaste.'}
+ else{let lastFilled=-1;rows.forEach((r,k)=>{if(has(r))lastFilled=k});let cursor=lastFilled+2;
+  g.rows.forEach(r=>{let pos=r.pos||cursor;cursor=pos+1;slots.push({pos,row:r,over:has(rows[pos-1])})})}
+ let un=x?unloaded({name:g.name,variant:g.variant||x.variant}):unloaded({name:g.name,variant:g.variant||(variants(p,g.name)||[])[0]});
+ return {p,idx,x,g,slots,note,un,isNew:!x,varChange:!!(g.variant&&x&&x.variant!==g.variant)}}
+function plans(){if(!st)return [];let t=document.getElementById('dictTxt');let r=dictParse.parse(t?t.value:'',ctxFor(st.p,st.i));st.warn=r.warn;return r.groups.map(g=>plan(st.p,st.i,g))}
+function cell(v,u){return v===''||v==null?'<span class="dict-e">—</span>':E(String(v).replace('.',','))+(u?' <i>'+u+'</i>':'')}
+function preview(){let box=document.getElementById('dictPrev'),go=document.getElementById('dictGo');if(!box)return;let ps=plans();st.ps=ps;
+ let over=ps.reduce((n,q)=>n+q.slots.filter(s=>s.over).length,0),any=ps.some(q=>q.slots.length||q.varChange||q.isNew);
+ let html=ps.map(q=>{let kgU=q.x&&typeof sgUnit==='function'?sgUnit({variant:q.g.variant||q.x.variant}):'kg';
+  return `<div class="dict-g"><b>${E(q.g.name)}${q.g.variant?' · '+E(q.g.variant):''}</b>${q.isNew?'<small>Se agregará a la sesión</small>':''}${q.varChange?'<small>Cambia la variante a '+E(q.g.variant)+'</small>':''}${q.note?'<small>'+E(q.note)+'</small>':''}
+  <div class="dict-grid">${q.slots.map(s=>`<span class="dict-s">S${s.pos}</span><span>${q.un?'':cell(s.row.kg,kgU)}</span><span>${cell(s.row.reps,'reps')}</span><span>${s.row.rir==='?'?'RIR <i>no seguro</i>':s.row.rir===''?'<span class="dict-e">RIR —</span>':'RIR '+E(s.row.rir)}${s.row.ecc?' · '+E(s.row.ecc)+' exc.':''}</span>${s.over?'<em class="dict-over">Reemplaza la serie ya escrita</em>':''}`).join('')}</div></div>`}).join('');
+ let w=(st.warn||[]).map(x=>'<p class="dict-warn">'+E(x)+'</p>').join('');
+ box.innerHTML=html+w;
+ if(go){go.disabled=!any;go.textContent=over?'Aplicar y reemplazar '+over+(over===1?' serie':' series'):'Aplicar'}}
+function apply(){let ps=st&&st.ps||plans();if(!ps.length)return;let over=ps.reduce((n,q)=>n+q.slots.filter(s=>s.over).length,0);
+ if(over&&!confirm('Se reemplazarán '+over+(over===1?' serie ya escrita':' series ya escritas')+'. ¿Continuar?'))return;
+ let p=st.p,a=draft.persons[p],lastId=null,done=[];
+ ps.forEach(q=>{let x=q.x;if(!x){let m=exerciseMeta(q.g.name);x=exercise(p,q.g.name,draft.date,m.group,m.pattern);a.exercises.push(x);a.routine=0}
+  if(q.g.variant&&x.variant!==q.g.variant)x.variant=q.g.variant;
+  q.slots.forEach(s=>{while(x.rows.length<s.pos)x.rows.push({kg:'',reps:'',rir:'',ecc:''});let o=x.rows[s.pos-1];x.rows[s.pos-1]={kg:q.un?'':s.row.kg,reps:s.row.reps,rir:s.row.rir,ecc:s.row.ecc!==''&&s.row.ecc!=null?s.row.ecc:(o.ecc||'')}});
+  lastId='ex-'+p+'-'+a.exercises.indexOf(x);done.push(x.name)});
+ close(true);render();if(typeof scheduleDraft==='function')scheduleDraft();
+ status('Series dictadas agregadas: '+done.join(', ')+'. Revisa los números antes de guardar.');
+ let el=lastId&&document.getElementById(lastId);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('srch-hit');setTimeout(()=>el.classList.remove('srch-hit'),2200)}}
+function listen(){let b=document.getElementById('dictMic'),t=document.getElementById('dictTxt'),h=document.getElementById('dictHelp');if(!SR||!b)return;
+ if(rec){try{rec.stop()}catch(_){}return}
+ let base=t.value.trim();rec=new SR();rec.lang='es-CL';rec.continuous=true;rec.interimResults=true;
+ rec.onresult=e=>{let fin='',tmp='';for(let k=0;k<e.results.length;k++){let r=e.results[k];if(r.isFinal)fin+=r[0].transcript+' ';else tmp+=r[0].transcript}t.value=(base?base+'; ':'')+(fin+tmp).trim();preview()};
+ rec.onerror=e=>{h.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'El micrófono no está permitido en esta app. Toca el campo de texto y usa el micrófono del teclado.':'No se pudo escuchar. Toca el campo de texto y usa el micrófono del teclado.'};
+ rec.onend=()=>{rec=null;b.classList.remove('on');b.innerHTML=MIC+'Escuchar'};
+ try{rec.start();b.classList.add('on');b.innerHTML=MIC+'Detener'}catch(_){rec=null;h.textContent='No se pudo usar el micrófono aquí. Toca el campo de texto y usa el micrófono del teclado.'}}
+function open(p,i){close(true);st={p,i:i==null?null:i};let x=i==null?null:ex(p,i);
+ let title=x?x.name:'Entrenamiento de '+displayName(p);
+ let ph=x?(unloaded(x)?'Ej.: 8 reps RIR 2; 7 reps RIR 1':'Ej.: 100 kilos por 5, RIR 2; 105 por 5, RIR 1'):'Ej.: peso muerto 100 kilos por 5, RIR 2; press militar 40 por 6, RIR 1';
+ let w=document.createElement('div');w.id='dict';w.className='sheet-wrap';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Dictar series');
+ w.innerHTML=`<div class="sheet-bg" data-x="1"></div><div class="sheet dict-sheet"><div class="grab"></div><div class="sheet-head"><div><small class="dict-eb">Dictar series</small><h2>${E(title)}</h2></div><button type="button" class="dict-x" data-x="1" aria-label="Cerrar">×</button></div>
+ ${SR?`<button type="button" id="dictMic" class="dict-mic">${MIC}Escuchar</button>`:''}
+ <textarea id="dictTxt" rows="4" placeholder="${E(ph)}" autocapitalize="none" spellcheck="false"></textarea>
+ <small id="dictHelp" class="dict-help">${SR?'Toca Escuchar, o toca el campo y usa el micrófono del teclado.':'Toca el campo y usa el micrófono del teclado.'} También sirve «S2 80 kg 6 reps no estoy seguro» o «3 series de 5 con 100 kilos».</small>
+ <small class="dict-priv">El dictado de Safari o del teclado puede pasar por los servidores de Apple. La interpretación de las series se hace solo en este teléfono.</small>
+ <div id="dictPrev" class="dict-prev"></div>
+ <div class="dict-acts"><button type="button" id="dictGo" class="primary" disabled>Aplicar</button><button type="button" data-x="1">Cancelar</button></div></div>`;
+ document.body.appendChild(w);document.documentElement.classList.add('lock');
+ w.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close();else if(e.target.closest('#dictGo'))apply();else if(e.target.closest('#dictMic'))listen()});
+ let t=w.querySelector('#dictTxt');t.addEventListener('input',preview);preview();
+ requestAnimationFrame(()=>{w.classList.add('in');t.focus({preventScroll:true})})}
+function close(now){if(rec){try{rec.abort()}catch(_){}rec=null}let w=document.getElementById('dict');st=now===true?st:null;if(!w)return;document.documentElement.classList.remove('lock');if(now===true){w.remove();return}w.classList.remove('in');setTimeout(()=>w.remove(),280)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('dict'))close()});
+window.dictOpen=open;
+
+/* botones en las tarjetas */
+function inject(){document.querySelectorAll('#app .exercise[id^="ex-"]').forEach(c=>{let m=c.id.match(/^ex-(P\d+)-(\d+)$/);if(!m)return;let p=m[1],i=+m[2];
+  if(i===0&&!c.closest('.focus4')&&!document.getElementById('dictS-'+p)){let b=document.createElement('button');b.type='button';b.id='dictS-'+p;b.className='dict-btn dict-all';b.innerHTML=MIC+'Dictar todo el entrenamiento';b.onclick=()=>open(p,null);c.parentNode.insertBefore(b,c)}
+  if(c.querySelector('.dict-btn'))return;let rows=c.querySelectorAll('.series');if(!rows.length)return;
+  let plus=[...c.querySelectorAll('button')].find(b=>b.textContent.trim()==='+ Serie'),after=plus||rows[rows.length-1];
+  let b=document.createElement('button');b.type='button';b.className='dict-btn';b.innerHTML=MIC+'Dictar series';b.onclick=()=>open(p,i);after.parentNode.insertBefore(b,after.nextSibling)})}
+(function(){let a=document.getElementById('app');if(!a||!window.MutationObserver)return;let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;inject()})}).observe(a,{childList:true,subtree:true});inject()})();
 })();
 </script></html>
