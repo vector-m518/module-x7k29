@@ -217,6 +217,28 @@ body:has(.focus4) header,body:has(.focus4) nav,.focus4 .exercise-head .danger,.f
 .rest-h b{font:700 26px var(--num);letter-spacing:0;color:#ff8b53;font-variant-numeric:tabular-nums}.rest-h b.done4{color:#7ee0a0}
 #app .rest-r{display:flex;gap:8px;width:100%}#app .rest-r>*{flex:1 1 0;min-width:0;width:auto;max-width:none;min-height:46px;margin:0!important}#app .rest-r select{width:100%}.viewer.flat4~.hint-row{display:none!important}
 #app .focus4{padding-bottom:110px}
+
+/*SRCH-CSS*/
+/* buscador */
+.srch4{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:21;display:flex;align-items:center;gap:8px;margin:0 0 -6px;padding:0 6px 0 14px;min-height:46px;border-radius:16px;background:rgba(20,22,26,.82);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.09)}
+.srch4 svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:#adb4bf;stroke-width:2;stroke-linecap:round}
+.srch4 input{flex:1 1 auto;min-width:0;width:auto;margin:0;padding:10px 0;border:0;background:transparent;box-shadow:none;color:#fff;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.srch4 input::-webkit-search-cancel-button{display:none}
+.srch4 input::placeholder{color:#8d949e}
+.srch4 #srchX{flex:0 0 auto;width:34px;min-width:34px;height:34px;min-height:34px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#d6dae0;font-size:20px;line-height:1;box-shadow:none}
+nav{top:calc(62px + env(safe-area-inset-top))}
+body:has(.focus4) .srch4,html.lock .srch-res{display:none!important}
+.srch-res{position:fixed;left:12px;right:12px;max-width:736px;margin:0 auto;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:18px;background:#16181c;border:1px solid #2e3036;box-shadow:0 18px 40px -12px rgba(0,0,0,.85)}
+.srch-res[hidden]{display:none}
+.srch-g{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#adb4bf;padding:10px 8px 4px}
+.srch-res .srch-r{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:48px;margin:0;padding:9px 12px;border:0;border-radius:12px;background:transparent;box-shadow:none;text-align:left;color:#fff}
+.srch-res .srch-r b{font-size:15.5px;font-weight:600}
+.srch-res .srch-r small{font-size:12.5px;color:#9aa2ad}
+.srch-res .srch-r.on,.srch-res .srch-r:active{background:rgba(255,255,255,.08)}
+.srch-res mark{background:transparent;color:#ff8b53}
+.srch-none{margin:10px;color:#adb4bf}
+.srch-hit{outline:2px solid #ff8b53;outline-offset:3px;border-radius:14px;transition:outline-color .6s}
+/*SRCH-CSS-END*/
 </style><main><header><div class="hd"><h1><span class="eb">Registro de</span><span class="wm">Fuerza</span></h1><span id="profileNames">Persona 1 · Persona 2</span><small>Entrenamiento, historial y progresión</small></div><div class="hbtns"><button type="button" id="recBtn" class="pr" onclick="show('Récords')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Récords</button><button type="button" class="anat-btn" onclick="openAnat()" aria-label="Explorar anatomía de los ejercicios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M6 8.2c2 .9 4 1.3 6 1.3s4-.4 6-1.3M12 9.6v5.2M12 14.8l-3 6.4M12 14.8l3 6.4M8.6 12.2 6 8.2M15.4 12.2 18 8.2"/></svg><span>Anatomía</span></button></div></header><nav id="nav"></nav><div class="v4state"><span id="stamp4">V4 · Prueba local</span><span id="network4"></span></div><div id="status" role="status"></div><div id="app"><section><h2>Abre la aplicación en Safari</h2><p>Si no aparecen los controles, este visor no está ejecutando el contenido interactivo. Abre la dirección web en Safari o Chrome.</p></section></div></main><script>
 'use strict';
 if(!Array.prototype.at)Object.defineProperty(Array.prototype,'at',{value:function(i){i=Math.trunc(i);return this[i<0?this.length+i:i]},configurable:true,writable:true});
@@ -642,4 +664,97 @@ if('serviceWorker' in navigator&&/\/fuerza-v4\/(index\.html)?$/.test(location.pa
  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(()=>{let n=$('network4');if(n)n.textContent='Copia sin conexión preparada'}).catch(()=>{let n=$('network4');if(n)n.textContent='Sin copia sin conexión'})
 }
 
-migrateData();restoreDraft();render();</script></html>
+migrateData();restoreDraft();render();</script><script>/*SRCH-JS*/
+/* ===== buscador (toda la aplicación) ===== */
+(function(){
+'use strict';
+const fold=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const foldC=c=>{let f=fold(c);return f.length===1?f:c.toLowerCase().slice(0,1)||c};
+const toks=q=>fold(q).split(/\s+/).filter(Boolean);
+const hit=(hay,t)=>{let h=fold(hay);return t.every(x=>h.includes(x))};
+const E=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mark(text,t){text=String(text);if(!t.length)return E(text);let chars=[...text],f=chars.map(foldC).join(''),on=new Array(chars.length).fill(false);
+ t.forEach(x=>{let i=f.indexOf(x);while(i>=0){for(let k=i;k<i+x.length&&k<on.length;k++)on[k]=true;i=f.indexOf(x,i+x.length)}});
+ let out='',open=false;chars.forEach((c,i)=>{if(on[i]&&!open){out+='<mark>';open=true}if(!on[i]&&open){out+='</mark>';open=false}out+=E(c)});return out+(open?'</mark>':'')}
+const tabLabel=t=>(typeof NAVI!=='undefined'&&NAVI[t])?NAVI[t][0]:t;
+const sel=()=>{let a=people.filter(p=>draft&&draft.selected&&draft.selected[p]);return a.length?a:[people[0]]};
+const who=ps=>ps.map(displayName).join(' y ');
+const TABS=['Entrenamiento','Próxima sesión','Historial','Progreso','Ajustes','Récords'];
+const FN=()=>({Entrenamiento:training,'Próxima sesión':upcoming,Historial:history,Progreso:progress,Ajustes:settings,'Récords':records});
+let res=[],cur=-1,index=null;
+
+function go(t){show(t)}
+function flash(el){if(!el)return;let d=el.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details')}
+ el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('srch-hit');void el.offsetWidth;el.classList.add('srch-hit');setTimeout(()=>el.classList.remove('srch-hit'),2200)}
+function findText(txt,tags){let want=fold(txt).trim(),best=null;document.querySelectorAll('#app '+(tags||'h2,h3,b,label,summary,button,p,small,span')).forEach(e=>{if(best)return;let t=fold(e.textContent).trim();if(t===want||t.startsWith(want))best=e});return best}
+
+/* índice de lo que se ve en cada pestaña */
+function buildIndex(){let out=[],fns=FN(),seen=new Set(),saveTab=tab,saveOut=output;
+ TABS.forEach(t=>{out.push({kind:'tab',tab:t,text:tabLabel(t)});let html='';try{html=fns[t]()}catch(e){html=''}tab=saveTab;output=saveOut;
+  let box=document.createElement('div');box.innerHTML=html;let count={};
+  box.querySelectorAll('h2,h3,summary,label,button,legend').forEach(el=>{if(el.classList.contains('preset')||el.closest('.preset'))return;
+   if(t==='Historial'&&!/^H2$/.test(el.tagName))return;
+   let tx=el.textContent.replace(/\s+/g,' ').trim();if(tx.length<2||tx.length>70||/^[\d\s.,:+\-−×%·]+$/.test(tx))return;
+   let k=el.tagName+'|'+tx;count[k]=(count[k]||0)+1;let id=t+'|'+tx;if(seen.has(id))return;seen.add(id);
+   out.push({kind:'ui',tab:t,text:tx,tag:el.tagName,nth:count[k]-1})})});
+ return out}
+
+function search(q){let t=toks(q);if(!t.length)return [];let ps=sel(),g=[];
+ /* plantillas */
+ names.forEach((n,i)=>{if(hit(n+' '+routines[i].join(' ')+' plantilla '+(i+1),t))g.push({grp:'Plantillas',title:n,sub:'Usar en la sesión de '+who(ps),run:()=>{go('Entrenamiento');ps.forEach(p=>setRoutine(p,i+1));let el=document.querySelectorAll('#app .preset.active')[0];flash(el)}})});
+ /* ejercicios y variantes */
+ let exs=allExerciseNames(),add=[],anat=[],prog=[];
+ exs.forEach(e=>{let vs=[];try{vs=variants(ps[0],e)||[]}catch(_){}
+  let nameHit=hit(e,t),vHits=vs.filter(v=>v!=='Sin variante'&&hit(e+' '+v,t));
+  if(!nameHit&&!vHits.length)return;
+  let list=nameHit?[null,...vs.filter(v=>v!=='Sin variante')]:vHits;
+  list.forEach(v=>add.push({grp:'Agregar ejercicio',title:e+(v?' · '+v:''),sub:'Agregar a la sesión de '+who(ps),run:()=>addEx(ps,e,v)}));
+  (nameHit?[null,...vs.filter(v=>v!=='Sin variante')]:vHits).forEach(v=>{let k=null;try{k=anatKey(e,v||vs[0])}catch(_){}if(k)anat.push({grp:'Anatomía',title:e+(v?' · '+v:''),sub:'Músculos y articulaciones',run:()=>openAnat(e,v||vs[0])})});
+  people.forEach(p=>{if(db.sessions.some(s=>s.person===p&&s.exercises.some(x=>x.name===e&&!x.skip)))prog.push({grp:'Progreso y récords',title:e,sub:'Progreso de '+displayName(p),run:()=>{filter.person=p;filter.exercise=e;filter.variant='';go('Progreso')}})})});
+ people.forEach(p=>{exs.forEach(e=>{if(hit(e+' record records récord récords marca',t)&&db.sessions.some(s=>s.person===p&&s.exercises.some(x=>x.name===e&&!x.skip))&&hit(e,t))prog.push({grp:'Progreso y récords',title:e,sub:'Récords de '+displayName(p),run:()=>{recPerson=p;go('Récords');flash(findText(e))}})})});
+ g.push(...add,...anat,...prog);
+ /* historial */
+ let wk=fold(q).match(/semana\s*(\d+)/),th=t;if(wk){let rest=toks(fold(q).replace(wk[0],' '));th=rest}
+ let ss=sorted().slice().reverse();ss.forEach(s=>{let d=s.date||'',[y,m,dd]=d.split('-');if(wk&&Number(s.trainingWeek||week(d))!==Number(wk[1]))return;
+  let hay=[displayName(s.person),s.routineName,d,dd+'/'+m+'/'+y,dd+'-'+m+'-'+y,dd+'/'+m,(()=>{try{return dateLabel(d)}catch(_){return ''}})(),'semana '+(s.trainingWeek||''),s.note,s.body?('peso '+s.body):'',isDeloadS(s)?'descarga':'',
+   ...(s.exercises||[]).flatMap(x=>[x.name,x.variant,x.note,x.band]),...Object.values(s.context4||{})].join(' ');
+  if(hit(hay,th)){let ex=(s.exercises||[]).filter(x=>!x.skip).map(x=>x.name).join(', ');
+   let sub=(()=>{try{return dateLabel(d)}catch(_){return d}})();
+   g.push({grp:'Historial',title:displayName(s.person)+' · '+s.routineName,sub:sub+(ex?' · '+ex:''),run:()=>{historyFilter.person='';historyFilter.date='';go('Historial');let b=document.querySelector('#app button[onclick="editSession(\''+String(s.id).replace(/'/g,"\\'")+'\')"]');flash(b&&b.closest('section'))}})}});
+ /* pantallas y ajustes */
+ if(!index)index=buildIndex();
+ let ui=index.filter(x=>hit(x.text+' '+(x.kind==='tab'?x.tab:''),t)||(t.length&&hit(tabLabel(x.tab)+' '+x.tab,t)&&x.kind==='tab'));
+ let have=new Set(g.map(r=>fold(r.title)));ui=ui.filter(x=>{let k=fold(x.text).replace(/^\+\s*/,'');return x.kind==='tab'||!have.has(k)});
+ ui.forEach(x=>g.push({grp:'En la aplicación',title:x.text,sub:x.kind==='tab'?'Abrir':tabLabel(x.tab),run:()=>{go(x.tab);if(x.kind!=='ui')return;let els=[...document.querySelectorAll('#app '+x.tag)].filter(e=>e.textContent.replace(/\s+/g,' ').trim()===x.text);flash(els[x.nth]||els[0])}}));
+ /* orden: lo que empieza con lo escrito primero, dentro de cada grupo */
+ let order=['Plantillas','Agregar ejercicio','Progreso y récords','Anatomía','Historial','En la aplicación'],f0=t[0];
+ g.forEach((r,i)=>{r.o=order.indexOf(r.grp)*1000+(fold(r.title).startsWith(f0)?0:500)+i*0.001});g.sort((a,b)=>a.o-b.o);
+ let per={};return g.filter(r=>{per[r.grp]=(per[r.grp]||0)+1;return per[r.grp]<=8})}
+
+function addEx(ps,e,v){go('Entrenamiento');let last=null;ps.forEach(p=>{addPredetermined(p,e);let a=draft.persons[p],x=a.exercises[a.exercises.length-1];if(v&&x)x.variant=v;last='ex-'+p+'-'+(a.exercises.length-1)});render();flash(last&&document.getElementById(last));status('Agregado: '+e+(v?' · '+v:'')+'.')}
+
+function paint(q){let box=document.getElementById('srchRes'),t=toks(q);res=search(q);cur=res.length?0:-1;
+ if(!t.length){box.hidden=true;box.innerHTML='';return}
+ let html='',g='';res.forEach((r,i)=>{if(r.grp!==g){g=r.grp;html+=`<div class="srch-g">${E(g)}</div>`}
+  html+=`<button type="button" class="srch-r${i===cur?' on':''}" data-i="${i}"><b>${mark(r.title,t)}</b><small>${E(r.sub)}</small></button>`});
+ box.innerHTML=html||'<p class="srch-none">Sin resultados. Prueba con otra palabra.</p>';box.hidden=false;place()}
+function place(){let bar=document.getElementById('srch4'),box=document.getElementById('srchRes');if(!bar||!box)return;let r=bar.getBoundingClientRect(),vh=(window.visualViewport?visualViewport.height:innerHeight);box.style.top=Math.round(r.bottom+6)+'px';box.style.maxHeight=Math.max(160,Math.round(vh-r.bottom-18))+'px'}
+function close(clear){let box=document.getElementById('srchRes'),inp=document.getElementById('srchIn');box.hidden=true;if(clear){inp.value='';box.innerHTML='';document.getElementById('srchX').hidden=true}}
+function pick(i){let r=res[i];if(!r)return;let inp=document.getElementById('srchIn');inp.blur();close(true);try{r.run()}catch(e){status('No se pudo abrir ese resultado.')}index=null}
+
+function mount(){if(document.getElementById('srch4'))return;let nav=document.getElementById('nav');if(!nav)return;
+ let bar=document.createElement('div');bar.id='srch4';bar.className='srch4';bar.setAttribute('role','search');
+ bar.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="srchIn" type="search" placeholder="Buscar en la app" aria-label="Buscar en la app" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"><button type="button" id="srchX" aria-label="Borrar búsqueda" hidden>×</button>';
+ nav.parentNode.insertBefore(bar,nav);
+ let box=document.createElement('div');box.id='srchRes';box.className='srch-res';box.hidden=true;box.setAttribute('role','listbox');document.body.appendChild(box);
+ let inp=bar.querySelector('input'),x=bar.querySelector('#srchX');
+ inp.addEventListener('focus',()=>{index=null;if(inp.value.trim())paint(inp.value)});
+ inp.addEventListener('input',()=>{x.hidden=!inp.value;paint(inp.value)});
+ inp.addEventListener('keydown',e=>{if(e.key==='Escape'){close(true);inp.blur()}else if(e.key==='Enter'){e.preventDefault();if(cur>=0)pick(cur)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!res.length)return;e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:-1)+res.length)%res.length;box.querySelectorAll('.srch-r').forEach((b,i)=>b.classList.toggle('on',i===cur));let on=box.querySelector('.srch-r.on');if(on)on.scrollIntoView({block:'nearest'})}});
+ x.addEventListener('click',()=>{close(true);inp.focus()});
+ box.addEventListener('click',e=>{let b=e.target.closest('.srch-r');if(b)pick(+b.dataset.i)});
+ document.addEventListener('pointerdown',e=>{if(box.hidden)return;if(bar.contains(e.target)||box.contains(e.target))return;close(false)},true);
+ addEventListener('resize',place);addEventListener('scroll',()=>{if(!box.hidden)place()},{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',place)}
+mount();
+})();
+</script></html>
