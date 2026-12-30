@@ -31,7 +31,7 @@ const names=['Cadera + Empuje','Rodilla + Tracción (dominadas)','Cadera + Empuj
 const patterns=['Empuje','Tracción'],groups=['Tren inferior','Tren superior','Otro'],key='module.x7k29.registro.v1';
 const routineMeta=[{lower:'Tracción',upper:'Empuje'},{lower:'Empuje',upper:'Tracción'},{lower:'Tracción',upper:'Empuje'},{lower:'Empuje',upper:'Tracción'},{lower:'Tracción',upper:'Tracción'},{lower:'Tracción',upper:'Tracción'},{lower:'Empuje',upper:'Empuje'},{lower:'Empuje',upper:'Empuje'}];
 const exerciseCatalog=[
-{name:'Peso muerto',group:'Tren inferior',pattern:'Tracción'},{name:'Sentadillas',group:'Tren inferior',pattern:'Empuje'},
+{name:'Hip Thrust',group:'Tren inferior',pattern:'Tracción',pin:true},{name:'Peso muerto',group:'Tren inferior',pattern:'Tracción'},{name:'Sentadillas',group:'Tren inferior',pattern:'Empuje'},
 {name:'Press militar',group:'Tren superior',pattern:'Empuje'},{name:'Press banca',group:'Tren superior',pattern:'Empuje'},
 {name:'Dominadas',group:'Tren superior',pattern:'Tracción'},{name:'Remo',group:'Tren superior',pattern:'Tracción'},
 {name:'Remo Máquina',group:'Tren superior',pattern:'Tracción'},{name:'Remo Máquina Unilateral',group:'Tren superior',pattern:'Tracción'}];
@@ -132,7 +132,7 @@ return `<label>Plantillas predeterminadas</label><div class="choices">${presets}
 <label>Nombre de la rutina</label>${inp(a.routineName,`draft.persons.${p}.routineName=this.value;draft.persons.${p}.routine=0`,'text','placeholder="Ej.: Fuerza general A"')}
 `}
 function exerciseAdder(p,a){
-let s=addState[p],suggested=exerciseCatalog.filter(x=>s.all||(x.group==='Tren inferior'&&x.pattern===a.lowerPattern)||(x.group==='Tren superior'&&x.pattern===a.upperPattern));
+let s=addState[p],suggested=exerciseCatalog.filter(x=>x.pin||s.all||(x.group==='Tren inferior'&&x.pattern===a.lowerPattern)||(x.group==='Tren superior'&&x.pattern===a.upperPattern));
 return `<div class="adder"><h3>Agregar ejercicio</h3><p class="muted">Opciones sugeridas según la plantilla elegida.</p><div class="choices">${suggested.map(x=>`<button type="button" class="soft" onclick="addPredetermined('${p}','${x.name}')">+ ${esc(x.name)}</button>`).join('')}</div>
 <button type="button" onclick="setAddState('${p}','all',${!s.all})">${s.all?'Ocultar otras opciones':'Mostrar todos los predeterminados'}</button><hr><label>Nombre de un ejercicio nuevo</label>${inp(s.name,`addState.${p}.name=this.value`,'text','placeholder="Escribe cualquier ejercicio"')}
 <label>Zona</label>${choiceButtons(groups,s.group,`setAddState('${p}','group',__VALUE__)`)}${s.group!=='Otro'?`<label>Patrón</label>${choiceButtons(patterns,s.pattern,`setAddState('${p}','pattern',__VALUE__)`)}`:''}
