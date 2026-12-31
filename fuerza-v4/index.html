@@ -452,6 +452,10 @@ async function restore(file){if(!file)return;try{let x=JSON.parse(await file.tex
 if(!done){db=prev;render();status('No se pudo restaurar el respaldo. Se conservaron los datos y los borradores actuales.');return}
 importDrafts4(x.drafts4);edit=null;editBase='';draftRestored=false;newDraft();restoreDraft();output='';savedIds=[];render();status('Respaldo restaurado.')}}catch(e){alert('No se pudo restaurar el respaldo. Si procede de la versión anterior, configura primero los nombres de ambas personas en Ajustes y vuelve a intentarlo.')}}/* ===== Anatomía: músculos y articulaciones (estimación) ===== */
 const ANAT_REFS={
+bra2021:{a:'Brazil A, Needham L, Palmer JL, Bezodis IN.',y:2021,t:'A comprehensive biomechanical analysis of the barbell hip thrust',j:'PLoS One 16(3):e0249307',d:'10.1371/journal.pone.0249307',k:'Hip thrust al 70% de 1RM: la mayor demanda extensora está en la cadera, menor en rodilla y tronco-pelvis, y el tobillo es despreciable.'},
+ots2021:{a:'Otsuka M, Honjo T, Nagano A, Isaka T.',y:2021,t:'Kinetics in lumbosacral and lower-limb joints of sprinters during barbell hip thrust compared to deadlift and back squat',j:'PLoS One 16(7):e0251418',d:'10.1371/journal.pone.0251418',k:'Momento pico de extensión de cadera similar al peso muerto y mayor que en la sentadilla; rodilla bastante menor que en la sentadilla.'},
+con2015:{a:'Contreras B, Vigotsky AD, Schoenfeld BJ, et al.',y:2015,t:'A comparison of gluteus maximus, biceps femoris, and vastus lateralis electromyographic activity in the back squat and barbell hip thrust exercises',j:'J Appl Biomech 31(6):452-8',d:'10.1123/jab.2014-0301',k:'Hip thrust: más actividad de glúteo mayor y bíceps femoral y menos de vasto lateral que la sentadilla trasera.'},
+and2018:{a:'Andersen V, Fimland MS, Mo DA, et al.',y:2018,t:'Electromyographic comparison of barbell deadlift, hex bar deadlift, and hip thrust exercises: a cross-over study',j:'J Strength Cond Res 32(3):587-593',d:'10.1519/JSC.0000000000001826',k:'Hip thrust: más glúteo mayor que el peso muerto hexagonal; bíceps femoral mayor en el peso muerto con barra.'},
 vig2018:{a:'Vigotsky AD, Halperin I, Lehman GJ, et al.',y:2018,t:'Interpreting signal amplitudes in surface electromyography studies in sport and rehabilitation sciences',j:'Front Physiol 8:985',d:'10.3389/fphys.2017.00985',k:'Por qué la amplitud EMG no equivale a la fuerza que aporta cada músculo.'},
 esc2002:{a:'Escamilla RF, Francisco AC, Kayes AV, et al.',y:2002,t:'An electromyographic analysis of sumo and conventional style deadlifts',j:'Med Sci Sports Exerc 34(4):682-8',d:'10.1097/00005768-200204000-00019',k:'EMG de 16 músculos en peso muerto convencional: cuádriceps, isquios, glúteo, paraespinales, trapecio.'},
 swi2011:{a:'Swinton PA, Stewart A, Agouris I, et al.',y:2011,t:'A biomechanical analysis of straight and hexagonal barbell deadlifts using submaximal loads',j:'J Strength Cond Res 25(7):2000-9',d:'10.1519/JSC.0b013e3181e73f87',k:'Barra hexagonal: menor momento en columna lumbar, cadera y tobillo, y mayor en rodilla que la barra recta.'},
@@ -482,6 +486,8 @@ sq_hex:{t:'Sentadilla con barra hexagonal',anim:'sqh',prop:'hex',m:{quad:30,glut
 r:['swi2011','cam2016','bry2012'],w:'No encontré estudios específicos de la sentadilla con barra hexagonal. La estimé desde el peso muerto hexagonal (más momento de rodilla y más vasto lateral) con una postura más vertical, que desplaza trabajo hacia la rodilla.'},
 sq_belt:{t:'Sentadilla con cinturón (belt squat)',anim:'sqb',prop:'belt',m:{quad:38,glute:21,add:14,abs:8,calf:8,ham:7,erector:4},j:{knee:44,hip:40,ankle:12,spine:4},
 r:['eva2019','bry2012'],w:'La carga cuelga de la cadera y no pasa por la columna, así que los erectores casi no participan. Evans encontró cuádriceps similar y glúteo mayor menor que en la sentadilla trasera, por eso sube la proporción del cuádriceps.'},
+ht:{t:'Hip thrust con barra',anim:'ht',prop:'htbar',m:{glute:40,ham:18,erector:14,quad:14,add:9,abs:3,calf:2},j:{hip:50,spine:31,knee:19},
+r:['bra2021','ots2021','con2015','and2018'],w:'Articulaciones: los momentos pico de Brazil (cadera 6,97, tronco-pelvis 4,39 y rodilla 2,65 N·m/kg; tobillo despreciable) dan 50% cadera, 31% tronco-pelvis y 19% rodilla. Otsuka confirma cadera dominante y rodilla baja, aunque su momento lumbosacral es mayor, así que el reparto de columna es aproximado. Músculos: aproximados, ordenados según la EMG (glúteo mayor primero; más glúteo y bíceps femoral y menos vasto lateral que la sentadilla en Contreras y Andersen). La EMG no mide fuerza aportada (Vigotsky).'},
 bench:{t:'Press de banca',anim:'bench',prop:'benchbar',m:{pec:36,tri:31,deltA:21,serr:5,lat:4,fore:3},j:{shoulder:52,elbow:36,scap:8,wrist:4},
 r:['sta2017'],w:'La revisión de Stastny muestra pectoral mayor y tríceps con amplitud similar y mayor que el deltoides anterior. El hombro lleva la mayor parte del momento (aducción horizontal) y el codo el resto (extensión).'},
 ohp_bar:{t:'Press militar con barra, de pie',anim:'ohp',prop:'ohpbar',m:{deltA:29,tri:24,deltL:15,trapU:11,serr:7,abs:5,erector:5,pec:4},j:{shoulder:50,elbow:30,scap:14,spine:6},
@@ -498,7 +504,8 @@ chin:{t:'Dominadas con agarre supino',anim:'chin',prop:'pullbar',m:{lat:36,bi:20
 r:['you2010','dic2017'],w:'El dorsal ancho tiene la mayor amplitud (117-130% MVIC) seguido del bíceps (78-96%). En agarre supino, bíceps y pectoral se activan más que en prono (Youdas). Los distintos agarres tienen un patrón global similar (Dickie).'}};
 function anatNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function anatKey(name,variant){let n=anatNorm(name),v=anatNorm(variant),nv=n+' '+v;
-if(/peso muerto|deadlift/.test(n))return /lever|belt|cinturon/.test(v)?null:/hexagonal|trap bar/.test(v)?'dl_hex':'dl_bar';
+if(/peso muerto|deadlift/.test(n))return /lever|belt|cinturon/.test(v)?'sq_belt':/hexagonal|trap bar/.test(v)?'dl_hex':'dl_bar';
+if(/hip thrust|puente de gluteo|glute bridge/.test(n))return 'ht';
 if(/sentadilla|squat/.test(n))return /belt|cinturon/.test(nv)?'sq_belt':/hexagonal/.test(v)?'sq_hex':'sq_bar';
 if(/banca|bench/.test(n))return 'bench';
 if(/militar|overhead|press de hombro/.test(n))return /mancuerna/.test(v)?'ohp_db':'ohp_bar';
@@ -511,7 +518,7 @@ bench:{shoulder:['Aducción horizontal de hombro','Aducc. horiz. hombro'],elbow:
 ohp:{shoulder:['Flexión de hombro','Flex. hombro'],elbow:['Extensión de codo','Ext. codo'],scap:['Rotación superior escapular','Rot. sup. escapular'],spine:['Estabilización del tronco','Estab. tronco']},
 row:{shoulder:['Extensión de hombro','Ext. hombro'],scap:['Retracción escapular','Retracc. escapular'],elbow:['Flexión de codo','Flex. codo'],spine:['Estabilización lumbar','Estab. lumbar'],hip:['Isometría de cadera','Isom. cadera']},
 chin:{shoulder:['Aducción de hombro','Aducc. hombro'],elbow:['Flexión de codo','Flex. codo'],scap:['Depresión escapular','Depr. escapular'],wrist:['Agarre','Agarre']}};
-function anatFamOf(k){return /^(dl|sq)/.test(k)?'dl':k==='bench'?'bench':/^ohp/.test(k)?'ohp':/^row/.test(k)?'row':'chin'}
+function anatFamOf(k){return /^(dl|sq|ht)/.test(k)?'dl':k==='bench'?'bench':/^ohp/.test(k)?'ohp':/^row/.test(k)?'row':'chin'}
 function anatMoves(k,n){let d=ANAT[k];if(!d)return [];let mv=ANAT_MVF[anatFamOf(k)]||{};return Object.entries(d.j).sort((a,b)=>b[1]-a[1]).slice(0,n||2).map(([j,v])=>[(mv[j]||[ANAT_J[j],ANAT_J[j]])[1],v,(mv[j]||[ANAT_J[j]])[0],j])}
 /* ===== Carga por movimiento articular ===== */
 let jl={person:'P1',week:0,param:'series'};
@@ -541,7 +548,7 @@ function jointLoad(){let cur=Math.max(1,Number(week(today()))||1);if(!(jl.week>=
 ${body}${unl.length?`<p class="muted jlh">No contabilizados (sin distribución anatómica): ${unl.map(([k,v])=>esc(k)+' '+v+' serie'+(v===1?'':'s')).join(', ')}.</p>`:''}${isT&&nol?`<p class="muted jlh">${nol} serie${nol===1?'':'s'} sin carga (peso corporal) no suma${nol===1?'':'n'} al tonelaje; sí cuenta${nol===1?'':'n'} en series.</p>`:''}
 <details class="jld"><summary>Cómo se calcula</summary><p class="muted">Cada serie registrada (con repeticiones) se reparte entre los movimientos articulares de su ejercicio y variante según el porcentaje de la hoja de anatomía. Series articulares = series × %. Tonelaje articular = kg × repeticiones × %, solo series con carga. Se muestran los movimientos que superan el 10% en algún ejercicio. La semana se reinicia cada semana de entrenamiento; el ciclo suma sus semanas (incluida la de descarga) y se reinicia al comenzar el siguiente. Los ejercicios marcados «no realizado» no cuentan.</p></details></section>`}
 /* ===== Hoja de anatomía ===== */
-const ANAT_FAM=[['dl','Peso muerto',[['dl_bar','Barra'],['dl_hex','Hexagonal']]],['sq','Sentadilla',[['sq_bar','Barra'],['sq_hex','Hexagonal'],['sq_belt','Belt squat']]],['bench','Press banca',[['bench','Barra']]],
+const ANAT_FAM=[['dl','Peso muerto',[['dl_bar','Barra'],['dl_hex','Hexagonal']]],['sq','Sentadilla',[['sq_bar','Barra'],['sq_hex','Hexagonal'],['sq_belt','Belt squat']]],['ht','Hip thrust',[['ht','Barra']]],['bench','Press banca',[['bench','Barra']]],
 ['ohp','Press militar',[['ohp_bar','Barra'],['ohp_db','Mancuernas']]],['row','Remo',[['row_bar','Barra'],['row_db','Mancuerna'],['row_mach','Máquina']]],['chin','Dominadas',[['chin','Supino']]]];
 const ICON={body:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.2" r="2.2"/><path d="M6 8.2c2 .9 4 1.3 6 1.3s4-.4 6-1.3M12 9.6v5.2M12 14.8l-3 6.4M12 14.8l3 6.4M8.6 12.2 6 8.2M15.4 12.2 18 8.2"/></svg>',
 play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 6v12M16 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/></svg>',
@@ -688,6 +695,7 @@ function calendar4(){
 }
 const roles={
  dl:['glute ham quad','add calf','Extensión de cadera y rodilla al levantar.','Flexión controlada de ambas al bajar.','Mantén la carga cerca y evita terminar inclinando el tronco hacia atrás.'],
+ ht:['glute','ham add','Extensión de cadera hasta la posición alta, con la pelvis en posición neutra.','Descenso controlado con flexión de cadera.','Evita hiperextender la zona lumbar al terminar la subida.'],
  sq:['quad glute','add calf ham','Extensión de rodilla y cadera al subir.','Flexión de rodilla y cadera al descender.','Evita que se levanten los talones.'],
  bench:['pec tri','deltA','Aducción horizontal del hombro y extensión del codo.','Apertura controlada de los brazos y flexión del codo.','Evita rebotar la barra en el pecho.'],
  ohp:['deltA tri','deltL trapU trapM serr','Elevación del brazo, rotación escapular superior y extensión del codo.','Descenso del brazo y flexión del codo.','Evita compensar con una extensión lumbar excesiva.'],
