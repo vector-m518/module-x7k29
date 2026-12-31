@@ -1077,7 +1077,7 @@ function apply(){raf=0;document.documentElement.classList.toggle('wheel-on',acti
  var sy=window.scrollY||window.pageYOffset||0,yc=vh*.5,R=vh*.72,lim=vh*.9;
  for(var i=0;i<items.length;i++){var it=items[i],d=it.y-sy-yc;
   if(d>lim||d<-lim){if(it.on){it.e.style.transform='';it.e.removeAttribute('data-wp');it.on=false}continue}
-  var th=Math.max(-1.1,Math.min(1.1,d/R)),c=Math.cos(th),ty=R*Math.sin(th)-d,rx=-th*57.2958*.7,sc=.68+.38*c;
+  var th=Math.max(-1.1,Math.min(1.1,d/R)),c=Math.cos(th),ty=R*Math.sin(th)-d,rx=-th*57.2958*.7,sc=.7+.3*c;
   it.e.style.transform='perspective(1150px) translateY('+ty.toFixed(1)+'px) rotateX('+rx.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
   if(!it.on){it.e.setAttribute('data-wp','');it.on=true}}}
 function sched(){clearTimeout(tm);tm=setTimeout(function(){vh=innerHeight||vh;ensureOpt();collect();apply()},60)}
