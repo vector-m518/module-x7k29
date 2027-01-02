@@ -861,7 +861,7 @@ function repBuild(ss){let d=ss[0].date,from=dAdd(d,-14),ps=ss.map(s=>s.person),n
 function repTry(ss){try{return repBuild(ss)}catch(e){return null}}
 async function repSave(){if(!repFile)return 'none';let f=null;try{f=new File([repFile.text],repFile.name,{type:'text/plain'})}catch(e){}
  if(f&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f]});return 'shared'}catch(e){return e&&e.name==='AbortError'?'cancel':'blocked'}}
- download(repFile.name,repFile.text,'text/plain;charset=utf-8');return 'download'}
+ try{download(repFile.name,repFile.text,'text/plain;charset=utf-8');return 'download'}catch(e){return 'blocked'}}
 async function repTap(){let r=await repSave();status(r==='shared'?'Informe entregado a la app que elegiste.':r==='download'?'Informe descargado.':r==='cancel'?'Informe no guardado.':'No se pudo abrir la hoja para guardar. Inténtalo de nuevo.')}
 async function registrar(){regDone=null;save();let r=regDone;if(!r||r.demo)return;let base=$('status').textContent,o=$('out');try{if(o)o.closest('section').scrollIntoView({block:'start'})}catch(e){}
  let ok=await copyText(output);if(!r.stored){status(base+(ok?' El texto ya está copiado.':''));return}
