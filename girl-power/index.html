@@ -609,6 +609,21 @@ html #app .cb-card.cbx::before{content:''!important;display:block!important;posi
 html #app .cb-card>details{margin:0;padding:0;border:0;background:none;box-shadow:none}
 html #app .cb-card .row,html #app .cb-card label{min-width:0}
 @media (prefers-reduced-motion:reduce){html #app .ctl-body,html #app .cb-in,html #app .cb-card{transition:none!important}}
+/* ===== Monocromo: acero y grafito, un solo acento naranja ===== */
+html.mono [data-tone],html.mono #app section[data-p],html.mono #app section[data-p=P1],html.mono #app .ctl>*,html.mono #app .ctl>.rgc,html.mono #app .ctl>.jlin:not(.rgc),html.mono #app .ctl>details.jlx,html.mono #app .ctl>details.adder,html.mono #app .cb-card{--tn:176,184,196}
+html.mono [data-tone=blue],html.mono [data-tone=green],html.mono [data-tone=violet],html.mono [data-tone=amber],html.mono [data-tone=pink],html.mono [data-tone=slate],html.mono [data-tone=yellow],html.mono [data-tone=red]{--tn:176,184,196}
+html.mono #app .exercise[data-ex="0"],html.mono #app .exercise[data-ex="2"],html.mono #app .exercise[data-ex="4"]{--tn:196,203,214}
+html.mono #app .exercise[data-ex="1"],html.mono #app .exercise[data-ex="3"]{--tn:150,158,170}
+html.mono nav button:nth-child(1),html.mono nav button:nth-child(2),html.mono nav button:nth-child(3),html.mono nav button:nth-child(4),html.mono nav button:nth-child(5){--tn:176,184,196}
+html.mono nav button svg{stroke:#b9c0cb}html.mono nav button.active svg{stroke:#ff7d40}
+html.mono.rude.fx2 header::after{background:repeating-linear-gradient(135deg,#8a919c 0 9px,#101010 9px 18px);opacity:.75}
+html.mono #app .ctl>.act{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05))!important;border-color:rgba(255,255,255,.42)!important;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 8px 18px -10px rgba(0,0,0,.9)!important}
+html.mono #app .ctl>*,html.mono #app .cb-card{border-left-color:rgb(var(--tn))!important}
+html.mono #app h2,html.mono #app h3,html.mono #app .exercise-head h3,html.mono #app .ctl summary{color:#dfe3ea}
+html.mono #app section[data-p]>h2{color:#f1f3f7}
+html.mono #app .ctl summary .fn,html.mono #app .ctl summary,html.mono #app .ctl summary *{color:#cfd5de}
+html.mono #app .exercise details.cfg>summary{color:#b3bac5}
+html.mono #app .exercise .lastref .lr-h b{color:#e6e9ef}
 /* recoloreo automático naranja → rosado */
 html.girl body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 520px at 92% -8%,rgba(236,72,153,.17),transparent 62%),radial-gradient(760px 420px at -12% 18%,rgba(253,186,160,.055),transparent 60%),radial-gradient(900px 700px at 50% 115%,rgba(90,100,125,.13),transparent 60%),var(--bg)}
 html.girl header::after{content:'';position:absolute;left:4px;right:4px;bottom:0;height:1px;background:linear-gradient(90deg,rgba(236,72,153,.7),rgba(255,255,255,.12) 40%,transparent)}
@@ -1763,7 +1778,7 @@ window.__wheel={items:function(){return items},apply:apply,collect:collect,set:f
 /* Estilo visual: rudo / espectacular / clásico */
 (function(){
  var K='x7k29.style:'+location.pathname,R=document.documentElement;
- function cur(){return R.classList.contains('girl')?'girl':R.classList.contains('rude')?'rude':R.classList.contains('fx2')?'fx2':'classic'}
+ function cur(){return R.classList.contains('girl')?'girl':R.classList.contains('mono')?'mono':R.classList.contains('rude')?'rude':R.classList.contains('fx2')?'fx2':'classic'}
  if(!document.getElementById('aurora'))document.body.insertAdjacentHTML('afterbegin','<div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
  function ensure(){
   if(document.getElementById('fx2Opt'))return;
@@ -1771,8 +1786,8 @@ window.__wheel={items:function(){return items},apply:apply,collect:collect,set:f
   if(!w){var hs=document.querySelectorAll('#app h2');for(var i=0;i<hs.length;i++)if(/Ajustes/i.test(hs[i].textContent)){w=hs[i].nextElementSibling||hs[i];break}}
   if(!w)return;
   var c=cur();
-  w.insertAdjacentHTML('beforebegin','<div id="fx2Opt"><label>Estilo visual</label><select id="styleSel"><option value="girl"'+(c==='girl'?' selected':'')+'>Girl Power · rosado y elegante</option><option value="rude"'+(c==='rude'?' selected':'')+'>Rudo · acero y carbón</option><option value="fx2"'+(c==='fx2'?' selected':'')+'>Espectacular · aurora y cristal</option><option value="classic"'+(c==='classic'?' selected':'')+'>Clásico</option></select><p class="muted">Solo cambia la apariencia, no tus datos.</p></div>');
-  document.getElementById('styleSel').addEventListener('change',function(e){var v=e.target.value;try{localStorage.setItem(K,v)}catch(x){}R.classList.remove('girl','rude','fx2','fx2in');if(v==='girl')R.classList.add('girl','fx2');else if(v==='rude')R.classList.add('rude','fx2');else if(v==='fx2')R.classList.add('fx2')})
+  w.insertAdjacentHTML('beforebegin','<div id="fx2Opt"><label>Estilo visual</label><select id="styleSel"><option value="girl"'+(c==='girl'?' selected':'')+'>Girl Power · rosado y elegante</option><option value="mono"'+(c==='mono'?' selected':'')+'>Monocromo · acero y grafito</option><option value="rude"'+(c==='rude'?' selected':'')+'>Rudo · acero con color</option><option value="fx2"'+(c==='fx2'?' selected':'')+'>Espectacular · aurora y cristal</option><option value="classic"'+(c==='classic'?' selected':'')+'>Clásico</option></select><p class="muted">Solo cambia la apariencia, no tus datos.</p></div>');
+  document.getElementById('styleSel').addEventListener('change',function(e){var v=e.target.value;try{localStorage.setItem(K,v)}catch(x){}R.classList.remove('girl','mono','rude','fx2','fx2in');if(v==='girl')R.classList.add('girl','fx2');else if(v==='mono')R.classList.add('rude','fx2','mono');else if(v==='rude')R.classList.add('rude','fx2');else if(v==='fx2')R.classList.add('fx2')})
  }
  var app=document.getElementById('app');
  if(app){new MutationObserver(function(){ensure()}).observe(app,{childList:true,subtree:true})}
